@@ -8,6 +8,7 @@ import { usePlanCohorte } from "@/app/hooks/usePlanCohorte";
 import { medirCompra } from "@/app/lib/analitica";
 import { listaDeDias } from "@/app/lib/dias-de-clase";
 import { CORREO_DE_CONTACTO } from "@/app/lib/sitio";
+import { AccesoPlataforma } from "./AccesoPlataforma";
 
 function ptStringToDate(datetimePt: string): Date {
     const [datePart, timePart] = datetimePt.split("T");
@@ -204,8 +205,8 @@ const SuccessContent = () => {
             // interpolaba ninguna fecha, así que no aparecía en las búsquedas por
             // `inscription_date` — y es justo la que el alumno lee después de pagar.
             desc: requiresCohort(userData?.plan ?? "")
-                ? "Te enviamos los accesos a la plataforma antes de tu fecha de inicio."
-                : "Te enviamos los accesos a la plataforma hoy mismo, para que puedas empezar ya.",
+                ? "Te enviamos los accesos a la plataforma antes de tu fecha de inicio. Si no ves el correo, revisa la carpeta de spam."
+                : "Te enviamos los accesos a la plataforma hoy mismo, para que puedas empezar ya. Si no ves el correo, revisa la carpeta de spam.",
         },
     ];
 
@@ -467,6 +468,15 @@ const SuccessContent = () => {
                 .sc-btn-ghost { background: transparent; color: #71717a; border: 1.5px solid #e4e4e7; }
                 .sc-btn-ghost:hover { background: #fafafa; color: #52525b; }
 
+                /* ── Entrar a la plataforma (AccesoPlataforma.tsx) ── */
+                .sc-acceso { border: 1.5px solid #e4e4e7; border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; background: #fafafa; }
+                .sc-acceso-destacado { border-color: #d8b4e2; background: #faf5fc; }
+                .sc-acceso-title { margin: 0; font-size: 0.9375rem; font-weight: 700; color: #18181b; }
+                .sc-acceso-sub { margin: 4px 0 14px; font-size: 0.8125rem; line-height: 1.5; color: #52525b; }
+                .sc-acceso-btn { margin-bottom: 10px; }
+                .sc-acceso-nota { margin: 0; font-size: 0.75rem; line-height: 1.5; color: #71717a; }
+                .sc-acceso-nota a { color: #82159e; font-weight: 600; }
+
                 .sc-footer {
                     text-align: center; font-size: 0.75rem; color: #a1a1aa;
                     margin-top: 20px; line-height: 1.7;
@@ -628,6 +638,9 @@ const SuccessContent = () => {
 
                             {state === "success" && (
                                 <>
+                                    {/* Entrar a la plataforma sin depender del correo (2026-11-28) */}
+                                    {session_id && <AccesoPlataforma sessionId={session_id} backendUrl={BACKEND_URL} />}
+
                                     {/* Horario de grupo elegido al comprar */}
                                     {horarioDeGrupo && (
                                         <div className="sc-booked">
