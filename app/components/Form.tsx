@@ -13,6 +13,7 @@ import { notaDeCobro } from "@/app/components/PrecioDelPlan";
 import { listaDeDias } from "@/app/lib/dias-de-clase";
 import { infoDeLaHora, nombreDeLaZona } from "@/app/lib/horario-local";
 import { CORREO_DE_CONTACTO } from "@/app/lib/sitio";
+import { nuevaLlaveDeAcceso } from "@/app/lib/llave-de-acceso";
 
 /*
   Horario de GRUPO por cohorte y nivel (2026-10-16). El backend NO manda el total
@@ -405,6 +406,9 @@ const PaymentForm = ({
             { clave: plan, nombre: planActual?.nombreEnCheckout, priceCents: planActual?.priceCents },
             "publico",
         );
+        // La llave que le dará a ESTE navegador el botón de crear contraseña en
+        // /success (2026-11-29). Ver lib/llave-de-acceso.ts.
+        const llaveDeAcceso = nuevaLlaveDeAcceso();
         try {
             const res = await fetch(`${BACKEND_URL}/create-checkout-session`, {
                 method: "POST",
@@ -427,6 +431,7 @@ const PaymentForm = ({
                     })(),
                     description: descripcionDeCheckout(planActual),
                     motive: selectedDificultades || "no especificado",
+                    ...(llaveDeAcceso ? { llaveDeAcceso } : {}),
                 }),
             });
             const { data, saturado } = await leerRespuesta(res);
