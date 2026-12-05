@@ -4,7 +4,7 @@ import { PestanasLegales, URL_SUSCRIPCION_PLATAFORMA } from "../legal/_component
 
 // ⚠️ Esta política es UNA para el sitio web y la plataforma (ver `app/legal/`):
 // no se duplica en `/legal/plataforma`, se enlaza desde las dos vistas.
-const LAST_UPDATED = "22 de septiembre de 2026";
+const LAST_UPDATED = "4 de diciembre de 2026";
 
 // TODO (pendiente de decisión del dueño): definir el tratamiento de la comisión de Stripe
 // en reembolsos. Stripe NO devuelve la comisión original (~2.9% + $0.30) al hacer un refund.
@@ -81,13 +81,16 @@ export default function ReembolsosPage() {
                     su ventana de devolución sin comienzo definido, y éste es el
                     documento al que el clickwrap del checkout le ata. Criterio del
                     negocio (2026-08-29): para esos planes los 3 días corren desde la
-                    FECHA DE PAGO, que es cuando empieza a usar el servicio. */}
+                    FECHA DE PAGO, que es cuando empieza a usar el servicio. Y si el plan
+                    tiene APERTURA CON FECHA (2026-12-04), desde la fecha de apertura:
+                    antes no hay contenido que valorar. */}
                 <li>
                   <strong>Reembolso completo</strong> si cancelas{" "}
                   <strong>antes de iniciar tus clases</strong> o dentro de los{" "}
                   <strong>primeros 3 días naturales</strong> desde el inicio de tu cohorte
-                  —o desde la <strong>fecha de pago</strong>, si tu plan empieza el mismo
-                  día y no va por cohorte— (solo primera inscripción).
+                  —desde la <strong>fecha de apertura</strong>, si tu plan tiene una, o
+                  desde la <strong>fecha de pago</strong>, si tu plan empieza el mismo día y
+                  no va por cohorte— (solo primera inscripción).
                 </li>
                 <li>
                   Después de los 3 días, el periodo en curso <strong>no es reembolsable</strong>,
@@ -121,7 +124,10 @@ export default function ReembolsosPage() {
                   dentro de los primeros <strong>3 días naturales</strong> (calendario)
                   posteriores al inicio de tu cohorte. En los planes que{" "}
                   <strong>empiezan el mismo día del pago</strong> y no van por cohorte,
-                  esos 3 días se cuentan desde la <strong>fecha de pago</strong>.
+                  esos 3 días se cuentan desde la <strong>fecha de pago</strong>. Si te
+                  inscribiste antes de una <strong>fecha de apertura</strong> anunciada,
+                  se cuentan desde esa <strong>fecha de apertura</strong>, que es cuando
+                  empiezas.
                 </li>
               </ul>
               <p>

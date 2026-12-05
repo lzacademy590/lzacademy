@@ -14,6 +14,21 @@ export function fechaLarga(iso?: string | null): string {
     return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" });
 }
 
+// "2027-01-11" -> "11 de enero de 2027". Para la apertura con fecha, que puede
+// caer el año siguiente: sin el año, "11 de enero" en diciembre se lee ambiguo.
+export function fechaLargaConAnio(iso?: string | null): string {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+// "2027-01-11" + 28 -> "2027-02-08", como día del calendario (sin zona).
+export function sumarDiasAlDia(iso: string, dias: number): string {
+    const d = new Date(`${iso}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + dias);
+    return d.toISOString().slice(0, 10);
+}
+
 // "2026-10-30T07:00" en hora del Pacífico -> el instante real.
 export function ptStringToDate(datetimePt: string): Date {
     const [datePart, timePart] = datetimePt.split("T");

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "../components/Container";
 import { PestanasLegales, URL_SUSCRIPCION_PLATAFORMA } from "../legal/_components/legal";
 
-const LAST_UPDATED = "22 de septiembre de 2026";
+const LAST_UPDATED = "4 de diciembre de 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -171,7 +171,10 @@ export default function TerminosPage() {
                 <strong>fechas de cohorte</strong> que abren aproximadamente cada 4 semanas;
                 al inscribirte se te informa la fecha de inicio correspondiente. Los planes
                 sin clases en vivo <strong>comienzan el mismo día del pago</strong> y no
-                tienen fecha de cohorte.
+                tienen fecha de cohorte, salvo cuando la Academia anuncia una{" "}
+                <strong>fecha de apertura</strong>: en ese caso, quien se inscribe antes de
+                esa fecha empieza ese día, junto con los demás inscritos, y se le informa
+                antes de pagar. Su siguiente cobro se cuenta desde la fecha de apertura.
               </p>
               <p>
                 5.2. <strong>Acceso entre el pago y el inicio de clases.</strong> El cobro se
@@ -257,9 +260,10 @@ export default function TerminosPage() {
                 </Link>
                 , que forma parte integral de estos Términos. En resumen: los estudiantes nuevos
                 disponen de una garantía de reembolso completo si cancelan antes de iniciar sus
-                clases o dentro de los primeros 3 días naturales de su cohorte —o de su fecha
-                de pago, en los planes que empiezan el mismo día—; las renovaciones y
-                reinscripciones no son reembolsables.
+                clases o dentro de los primeros 3 días naturales de su cohorte —de su fecha de
+                apertura, si su plan tiene una, o de su fecha de pago, en los planes que
+                empiezan el mismo día—; las renovaciones y reinscripciones no son
+                reembolsables.
               </p>
             </Section>
 

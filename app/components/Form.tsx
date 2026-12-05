@@ -11,7 +11,7 @@ import { medirInicioDePago } from "@/app/lib/analitica";
 import ProgresoDelEmbudo from "@/app/components/ProgresoDelEmbudo";
 import { notaDeCobro } from "@/app/components/PrecioDelPlan";
 import { listaDeDias } from "@/app/lib/dias-de-clase";
-import { infoDeLaHora, nombreDeLaZona } from "@/app/lib/horario-local";
+import { infoDeLaHora, nombreDeLaZona, fechaLargaConAnio, sumarDiasAlDia } from "@/app/lib/horario-local";
 import { CORREO_DE_CONTACTO } from "@/app/lib/sitio";
 import { nuevaLlaveDeAcceso } from "@/app/lib/llave-de-acceso";
 
@@ -108,9 +108,16 @@ const PaymentForm = ({
     const [subModal, setSubModal] = useState<null | "confirm" | "blocked">(null);
     const { dates: allDates, loading: cargandoFechas } = useStartDates();
     const { isLevelAvailable } = useLevelAvailability();
-    const { requiresCohort, loading: cohorteLoading } = usePlanCohorte();
+    const { requiresCohort, aperturaDe, loading: cohorteLoading } = usePlanCohorte();
     // Essential empieza el mismo día del pago: no elige fecha ni la envía.
     const needsCohorte = requiresCohort(plan);
+    // Apertura con fecha (Admin › Planes de la plataforma): tampoco se elige,
+    // pero no empieza hoy: empieza ese día, que pone el servidor.
+    // Quien ya es alumno entra al pagar (lo dice el servidor por `/verify-student`,
+    // con la misma regla que `createCheckoutSession`).
+    const [entraAlPagarEnApertura, setEntraAlPagarEnApertura] = useState(false);
+    const apertura = needsCohorte || entraAlPagarEnApertura ? null : aperturaDe(plan);
+    const aperturaLabel = apertura ? fechaLargaConAnio(apertura) : "";
     /*
       Un plan por grupo sin ninguna fecha abierta (2026-11-18, ronda de agentes):
       el selector salía vacío, sin un mensaje, y el botón solo respondía
@@ -313,7 +320,7 @@ const PaymentForm = ({
         rawEmail: string,
     ): Promise<{ plan: string; periodEnd: string | null; cancelAtPeriodEnd: boolean } | null> => {
         const e = rawEmail.trim();
-        if (!e || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { setExistingSub(null); return null; }
+        if (!e || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { setExistingSub(null); setEntraAlPagarEnApertura(false); return null; }
         try {
             const res = await fetch(`${BACKEND_URL}/verify-student`, {
                 method: "POST",
@@ -321,6 +328,9 @@ const PaymentForm = ({
                 body: JSON.stringify({ email: e }),
             });
             const data = await res.json();
+            // Apertura con fecha: el servidor dice si este correo entra al pagar
+            // (ya es alumno aquí o en la plataforma). Es lo que hará el cobro.
+            setEntraAlPagarEnApertura(res.ok && data.entra_al_pagar_en_apertura === true);
             const info = res.ok && data.found && data.user?.has_active_subscription
                 ? {
                     plan: data.user.plan as string,
@@ -804,7 +814,9 @@ const PaymentForm = ({
                                         <svg className="h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 16 16" fill="none">
                                             <path d="M3 8.4l3.2 3.2L13 4.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
-                                        <span className="text-sm font-semibold text-emerald-800">Empiezas hoy mismo</span>
+                                        <span className="text-sm font-semibold text-emerald-800">
+                                            {apertura ? `Empiezas el ${aperturaLabel}, junto con todos los inscritos` : "Empiezas hoy mismo"}
+                                        </span>
                                     </div>
                                 </div>
                             )}
@@ -975,6 +987,13 @@ const PaymentForm = ({
                                             ? <>el <span className="font-bold">{selectedDateLabel}</span></>
                                             : "en la fecha seleccionada"}.
                                     </p>
+                                ) : apertura ? (
+                                    <p className="mt-0.5 text-xs text-falu-red-700">
+                                        Tu curso se abre el <span className="font-bold">{aperturaLabel}</span>: ese día empiezan todos los inscritos a la vez. Hasta entonces no hay contenido.
+                                        {isSubscription && apertura && (
+                                            <> Tu siguiente cobro es el <span className="font-bold">{fechaLargaConAnio(sumarDiasAlDia(apertura, 28))}</span>, y después cada 28 días.</>
+                                        )}
+                                    </p>
                                 ) : (
                                     <p className="mt-0.5 text-xs text-falu-red-700">
                                         Tu acceso a la plataforma se activa <span className="font-bold">hoy mismo</span>: no esperas a ninguna fecha de inicio. Las sesiones de práctica en vivo son todos los viernes, así que puedes entrar a la próxima.
@@ -996,7 +1015,7 @@ const PaymentForm = ({
                                     <svg className="h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
                                     </svg>
-                                    <span className="text-xs font-semibold text-emerald-800">Reembolso garantizado los primeros 3 días (1.ª inscripción)</span>
+                                    <span className="text-xs font-semibold text-emerald-800">Reembolso garantizado los primeros 3 días{apertura ? ` desde el ${aperturaLabel}` : ""} (1.ª inscripción)</span>
                                 </div>
                             </div>
                         ) : (
@@ -1027,7 +1046,9 @@ const PaymentForm = ({
                                 {cohorteLoading ? "." : (
                                     <>
                                         , y confirmo que mi Plan {plan}{" "}
-                                        {!needsCohorte
+                                        {apertura
+                                            ? <>inicia el <span className="font-semibold text-zinc-800">{aperturaLabel}</span></>
+                                            : !needsCohorte
                                             ? <>empieza <span className="font-semibold text-zinc-800">hoy mismo</span></>
                                             : selectedDateLabel
                                                 ? <>inicia el <span className="font-semibold text-zinc-800">{selectedDateLabel}</span></>

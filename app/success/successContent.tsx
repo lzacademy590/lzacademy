@@ -40,7 +40,19 @@ const SuccessContent = () => {
     // equivocada en esta pantalla: durante los primeros milisegundos le pintaría a
     // un Essential un "Inicio: ‹fecha vieja›" que luego desaparece. Es mejor no
     // enseñar fecha un instante que enseñar la equivocada y retirarla.
-    const { requiresCohort, loading: cohorteLoading } = usePlanCohorte();
+    const { requiresCohort: requiereElegirCohorte, aperturaDe, loading: cohorteLoading } = usePlanCohorte();
+    /*
+      Apertura con fecha (2026-12-04): el plan no ELIGE fecha, pero quien lo
+      compró por el embudo tiene la de la apertura y empieza ese día. Para esta
+      pantalla eso es "tiene fecha de inicio", no "empieza hoy".
+    */
+    const hoyPT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const requiresCohort = (plan: string): boolean =>
+        requiereElegirCohorte(plan) ||
+        // La fecha GUARDADA de la compra, no la apertura vigente del catálogo:
+        // así no depende de que el admin la siga teniendo puesta.
+        (typeof userData?.inscription_date === "string" && userData.inscription_date > hoyPT) ||
+        (!!aperturaDe(plan) && !!userData?.inscription_date);
     const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     const session_id = useMemo(() => searchParams.get("session_id"), [searchParams]);
 
