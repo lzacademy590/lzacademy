@@ -24,7 +24,7 @@ import { useMapasDelCatalogo } from "@/app/hooks/usePlanesDelCatalogo";
 const FETCH_TIMEOUT_MS = 4000;
 
 export function usePlanCohorte() {
-  const { cohorte, estado } = useMapasDelCatalogo();
+  const { cohorte, apertura, estado } = useMapasDelCatalogo();
 
   /*
     Techo de espera PROPIO, y tiene que seguir siendo más corto que el de la
@@ -50,6 +50,12 @@ export function usePlanCohorte() {
   const loading = estado === "cargando" && !venciendoElTecho;
 
   const requiresCohort = (plan: string): boolean => cohorte[plan] ?? true;
+  /**
+   * Apertura con fecha vigente del plan (`YYYY-MM-DD`) o `null`. Con ella,
+   * `requiresCohort` es `false` (no se elige fecha) pero el comprador NO empieza
+   * hoy: empieza ese día, que le pone el servidor.
+   */
+  const aperturaDe = (plan: string): string | null => apertura[plan] ?? null;
 
-  return { requiresCohort, loading };
+  return { requiresCohort, aperturaDe, loading };
 }
