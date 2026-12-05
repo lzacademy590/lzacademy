@@ -61,6 +61,13 @@ export interface PlanDelCatalogo {
   studentCheckout: boolean;
   /** Hay que elegir fecha de inicio (cohorte) para comprarlo. */
   requiresCohort: boolean;
+  /**
+   * Apertura con fecha VIGENTE (`YYYY-MM-DD`) o `null` (2026-12-04): la decide
+   * el admin de la plataforma y el SERVIDOR se la pone a todo comprador del
+   * embudo público. Con ella no se elige fecha (`requiresCohort` va en `false`)
+   * y la pantalla dice "Empiezas el X" en vez de "hoy mismo".
+   */
+  fechaDeApertura: string | null;
   /** Se agenda la primera clase tras pagar (hoy solo Premium). */
   requiresScheduling: boolean;
   /** Participa en la matriz de niveles y en los links de acceso. */
@@ -145,6 +152,8 @@ interface Instantanea {
   cupos: Record<string, CuposDelPlan>;
   /** `requiresCohort` por plan, también del cuerpo crudo (ver `usePlanCohorte`). */
   cohorte: Record<string, boolean>;
+  /** Apertura con fecha vigente por plan (ver `PlanDelCatalogo.fechaDeApertura`). */
+  apertura: Record<string, string>;
   estado: EstadoDelCatalogo;
   /** Cuándo se leyó con éxito por última vez (para el TTL). */
   leidoEn: number;
@@ -189,7 +198,7 @@ const TTL_MS = 30_000;
  */
 const TIMEOUT_MS = 8_000;
 
-const VACIA: Instantanea = { planes: null, cupos: {}, cohorte: {}, estado: 'cargando', leidoEn: 0 };
+const VACIA: Instantanea = { planes: null, cupos: {}, cohorte: {}, apertura: {}, estado: 'cargando', leidoEn: 0 };
 
 let actual: Instantanea = VACIA;
 let enVuelo: Promise<void> | null = null;
@@ -227,7 +236,9 @@ function normalizarFilas(data: unknown[]): PlanDelCatalogo[] {
         no pedirla deja entrar a un plan con clase en vivo sin grupo. Ante
         la duda, el paso de más.
       */
-      requiresCohort: p.requiresCohort !== false,
+      // Con apertura con fecha no se ELIGE fecha: la pone el servidor.
+      requiresCohort: p.requiresCohort !== false && !aperturaDeLaFila(p),
+      fechaDeApertura: aperturaDeLaFila(p),
       requiresScheduling: p.requiresScheduling === true,
       classMode: typeof p.classMode === "string" ? p.classMode : null,
       sessionsPerWeek: Number.isInteger(p.sessionsPerWeek) ? (p.sessionsPerWeek as number) : null,
@@ -275,15 +286,18 @@ function pedirCatalogo(forzar = false): Promise<void> {
       if (!Array.isArray(data)) throw new Error("catálogo con forma inesperada");
       const cupos: Record<string, CuposDelPlan> = {};
       const cohorte: Record<string, boolean> = {};
+      const apertura: Record<string, string> = {};
       for (const fila of data) {
         const p = fila as Record<string, unknown> | null;
         if (!p || typeof p !== "object" || typeof p.key !== "string") continue;
         if (p.cupos && typeof p.cupos === "object") cupos[p.key] = p.cupos as CuposDelPlan;
         // Solo un `false` explícito quita la cohorte. Un backend viejo que
         // todavía no manda el campo deja a todos los planes con cohorte.
-        cohorte[p.key] = p.requiresCohort !== false;
+        const fecha = aperturaDeLaFila(p);
+        cohorte[p.key] = p.requiresCohort !== false && !fecha;
+        if (fecha) apertura[p.key] = fecha;
       }
-      publicar({ planes: normalizarFilas(data), cupos, cohorte, estado: 'listo', leidoEn: Date.now() });
+      publicar({ planes: normalizarFilas(data), cupos, cohorte, apertura, estado: 'listo', leidoEn: Date.now() });
     })
     .catch(() => {
       /*
@@ -349,10 +363,26 @@ export function useCatalogoDePlanes(): {
 export function useMapasDelCatalogo(): {
   cupos: Record<string, CuposDelPlan>;
   cohorte: Record<string, boolean>;
+  apertura: Record<string, string>;
   estado: EstadoDelCatalogo;
 } {
-  const { cupos, cohorte, estado } = useInstantanea();
-  return { cupos, cohorte, estado };
+  const { cupos, cohorte, apertura, estado } = useInstantanea();
+  return { cupos, cohorte, apertura, estado };
+}
+
+/**
+ * La apertura con fecha de una fila cruda del catálogo, si sigue por llegar.
+ * El servidor ya la manda solo mientras está vigente; se vuelve a comprobar el
+ * día (hora del Pacífico) para que una página abierta desde ayer no siga
+ * anunciando una apertura que ya pasó.
+ */
+function aperturaDeLaFila(p: Record<string, unknown>): string | null {
+  const f = p.fechaDeApertura;
+  if (typeof f !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(f)) return null;
+  const hoy = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date());
+  return hoy < f ? f : null;
 }
 
 /** La lista a secas. Ver `useCatalogoDePlanes` para el porqué de las dos. */

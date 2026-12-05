@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Suspense, useState, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { fechaLargaConAnio } from "@/app/lib/horario-local";
 import { usePlanCupos } from "@/app/hooks/usePlanCupos";
 import { fraseDeClases } from "@/app/lib/dias-de-clase";
 import { medirListaDePlanes, medirPaso, medirPlanElegido, medirRecomendacion, type PlanMedido } from "@/app/lib/analitica";
@@ -373,7 +374,7 @@ function PasosTresContent() {
   const nivel = searchParams.get("nivel") ?? "";
   const dificultades = searchParams.get("dificultades") ?? "";
   const { isPlanAvailable, cuposLabel } = usePlanCupos();
-  const { requiresCohort, loading: cargandoCohorte } = usePlanCohorte();
+  const { requiresCohort, aperturaDe, loading: cargandoCohorte } = usePlanCohorte();
   const { dates: fechasAbiertas, loading: cargandoFechas } = useStartDates();
   /*
     Un plan con grupo SIN ninguna fecha a la venta no se puede pagar (2026-11-19,
@@ -965,6 +966,8 @@ function PasosTresContent() {
                     ? "No hay un grupo abierto ahora. Déjanos tus datos y te avisamos del próximo."
                   : requiresCohort(claveCobrada)
                     ? "Eliges tu fecha y tu horario en el siguiente paso"
+                    : aperturaDe(claveCobrada)
+                    ? `Empiezas el ${fechaLargaConAnio(aperturaDe(claveCobrada))}, junto con todos los inscritos`
                     : "Empiezas hoy mismo"}
               </span>
             </div>

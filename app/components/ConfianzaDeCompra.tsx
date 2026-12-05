@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useStartDates } from "@/app/hooks/useStartDates";
 import { usePlanCohorte } from "@/app/hooks/usePlanCohorte";
-import { fechaLarga } from "@/app/lib/horario-local";
+import { fechaLarga, fechaLargaConAnio } from "@/app/lib/horario-local";
 
 /**
  * Lo que calma el miedo a pagar, puesto JUNTO al botón y no solo en el formulario
@@ -30,7 +30,7 @@ export default function ConfianzaDeCompra({
   className?: string;
 }) {
   const { dates, loading: cargandoFechas } = useStartDates();
-  const { requiresCohort, loading: cargandoCohorte } = usePlanCohorte();
+  const { requiresCohort, aperturaDe, loading: cargandoCohorte } = usePlanCohorte();
 
   const oscuro = tono === "oscuro";
   const color = oscuro ? "rgba(255,255,255,0.85)" : "#52525b";
@@ -38,7 +38,10 @@ export default function ConfianzaDeCompra({
 
   let inicio: string | null = null;
   if (!cargandoCohorte) {
-    if (!requiresCohort(clave)) {
+    if (aperturaDe(clave)) {
+      // Apertura con fecha (Admin › Planes de la plataforma): todos a la vez.
+      inicio = `Empiezas el ${fechaLargaConAnio(aperturaDe(clave))}`;
+    } else if (!requiresCohort(clave)) {
       inicio = "Empiezas hoy mismo";
     } else if (!cargandoFechas) {
       // `dates` ya incluye las fechas en sus días de gracia (empezadas pero aún a

@@ -7,6 +7,7 @@ import { usePlanCupos } from "@/app/hooks/usePlanCupos";
 import { unidadDePrecio, notaDeCobro } from "@/app/components/PrecioDelPlan";
 import { fraseDeClases } from "@/app/lib/dias-de-clase";
 import { medirCtaInicio } from "@/app/lib/analitica";
+import { fechaLargaConAnio } from "@/app/lib/horario-local";
 
 /*
   Los planes, justo bajo «Cómo funciona» del inicio (HU-LZ-EMB, criterio 2).
@@ -68,7 +69,7 @@ export default function PlanesDelInicio() {
 
   const tarjetas = (() => {
     if (!catalogo) {
-      return RESPALDO.map((p) => ({ ...p, desde: false, features: [] as string[] }));
+      return RESPALDO.map((p) => ({ ...p, desde: false, features: [] as string[], fechaDeApertura: null as string | null }));
     }
     // Copy propio o plan que vino de la plataforma: el "Speaking" del legacy tiene su propio embudo.
     const visibles = catalogo.filter((p) => ARTE[p.key] || p.origenPlataforma);
@@ -113,7 +114,10 @@ export default function PlanesDelInicio() {
             <p className="text-[13px] font-semibold text-lz-ink2">
               {notaDeCobro(p.recurring === true)}
             </p>
-            <p className="lz-p text-[15px]">{arte?.resumen ?? p.features.slice(0, 2).join(" · ")}</p>
+            <p className="lz-p text-[15px]">{/* Con apertura con fecha, "Empiezas hoy" sería falso: se dice el día. */}
+              {arte?.resumen && p.fechaDeApertura
+                ? arte.resumen.replace("Empiezas hoy.", `Empiezas el ${fechaLargaConAnio(p.fechaDeApertura)}.`)
+                : (arte?.resumen ?? p.features.slice(0, 2).join(" · "))}</p>
             {(() => {
               // Las filas de respaldo no traen estos campos: sin dato, la línea no se pinta.
               const c = p as Partial<PlanDelCatalogo>;

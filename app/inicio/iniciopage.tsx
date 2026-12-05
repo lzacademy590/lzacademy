@@ -83,7 +83,7 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "¿Cuándo empiezo?",
-    a: "Los planes con clases en vivo empiezan con tu grupo, en la fecha que elijas al inscribirte. Essential empieza el mismo día que pagas.",
+    a: "Los planes con clases en vivo empiezan con tu grupo, en la fecha que elijas al inscribirte. Essential empieza el mismo día que pagas, salvo cuando abrimos una fecha para que todos empiecen juntos: entonces lo verás antes de pagar.",
   },
   {
     q: "¿Necesito saber inglés?",
