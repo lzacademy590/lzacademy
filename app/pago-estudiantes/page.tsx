@@ -615,7 +615,7 @@ export default function PagoEstudiantesPage() {
               />
               <p id="telefono-whatsapp-ayuda" className={`mt-1.5 text-xs ${telefonoError ? "font-semibold text-red-700" : "text-zinc-500"}`}>
                 {telefonoError
-                  ? "Escribe tu número con el código de tu país, empezando por +."
+                  ? "Escribe tu número con el código de tu país, empezando por + o por 00."
                   : "Por ejemplo +504 9988 7766. En la plataforma te mandaremos un código para confirmarlo; también te sirve para recuperar tu contraseña."}
               </p>
             </div>
