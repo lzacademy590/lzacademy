@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "../components/Container";
 import { PestanasLegales } from "../legal/_components/legal";
 
-const LAST_UPDATED = "22 de septiembre de 2026";
+const LAST_UPDATED = "24 de diciembre de 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -84,8 +84,11 @@ export default function PrivacidadPage() {
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  <strong>Datos de identificación y contacto:</strong> nombre y correo
-                  electrónico.
+                  <strong>Datos de identificación y contacto:</strong> nombre, correo
+                  electrónico y número de celular. El celular se pide al inscribirte para que la
+                  plataforma pueda confirmarlo con un código por WhatsApp y usarlo para recuperar
+                  tu contraseña. Solo te escribimos avisos por WhatsApp si marcas la casilla que
+                  lo autoriza, y puedes darte de baja cuando quieras respondiendo BAJA.
                 </li>
                 <li>
                   <strong>Datos del perfil de aprendizaje:</strong> país y nivel de inglés.
@@ -133,7 +136,8 @@ export default function PrivacidadPage() {
                   <strong>Resend</strong> — envío de correos transaccionales.
                 </li>
                 <li>
-                  <strong>WhatsApp</strong> — comunidad y comunicación con los estudiantes.
+                  <strong>WhatsApp (Meta)</strong> — comunidad, comunicación con los estudiantes y
+                  envío del código para confirmar el celular.
                 </li>
               </ul>
               <p>

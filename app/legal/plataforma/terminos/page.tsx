@@ -121,6 +121,22 @@ export default function TerminosPlataformaPage() {
           acceso por correo y deberás elegir una contraseña nueva la primera vez que
           entres.
         </p>
+        <p>
+          3.5. <strong>Tu celular y WhatsApp.</strong> Te pedimos un celular con el
+          código de tu país y te mandamos un código por WhatsApp para confirmar que es
+          tuyo; ese mismo celular te sirve para recuperar tu contraseña. Si aceptas que
+          te escribamos por WhatsApp, lo hacemos desde el número oficial de la Academia.
+          Detrás de ese número hay un equipo de personas de la Academia: lee lo que nos
+          escribes y te responde. Las preguntas frecuentes (precios, horarios, cómo
+          entrar) puede contestarlas al momento un asistente automático, que se
+          presenta como tal y solo usa respuestas escritas por el equipo; si no sabe la
+          respuesta, o escribes PERSONA, avisa al equipo y te contesta una persona.
+          Algunos avisos (que tu clase está por empezar, que un
+          pago no pasó, un recordatorio si dejas de estudiar unos días) los deja
+          programados ese equipo y salen a su hora. Puedes dejar de recibir mensajes
+          cuando quieras respondiendo BAJA o desde Configuración; tu cuenta y tu curso
+          siguen igual.
+        </p>
       </Section>
 
       <Section title="4. Cómo avanza tu curso">
