@@ -178,3 +178,52 @@ export function medirCompra(sessionId: string, plan: PlanMedido, amountCents: nu
     // ídem
   }
 }
+
+/**
+ * Alguien pidió la guía rápida gratis del inicio y el correo salió
+ * (`generate_lead`, evento recomendado de GA4). Se mide solo si el servidor
+ * dijo que sí: un intento fallido no es un lead.
+ */
+export function medirGuiaGratis(nivel: string) {
+  gtag("event", "generate_lead", { lead_source: "guia_gratis", nivel });
+}
+
+/**
+ * Productos digitales (el Handbook): abrir el pago y la compra hecha. Mismo
+ * vocabulario de GA4 que los planes, con `item_category: "producto_digital"`
+ * para poder separarlos en los informes.
+ */
+export function medirInicioCompraProducto(slug: string, titulo: string, precioCents: number) {
+  gtag("event", "begin_checkout", {
+    currency: MONEDA,
+    value: precioCents / 100,
+    items: [{ item_id: slug, item_name: titulo, item_category: "producto_digital", price: precioCents / 100 }],
+  });
+}
+
+export function medirCompraProducto(sessionId: string, slug: string, titulo: string, montoCents: number | null) {
+  if (!GA_ID || !sessionId) return;
+  const marca = `ga_compra_${sessionId}`;
+  try {
+    if (localStorage.getItem(marca)) return;
+  } catch {
+    // GA deduplica por transaction_id igualmente.
+  }
+  const value = typeof montoCents === "number" ? montoCents / 100 : undefined;
+  gtag("event", "purchase", {
+    transaction_id: sessionId,
+    currency: MONEDA,
+    ...(value !== undefined ? { value } : {}),
+    items: [{ item_id: slug, item_name: titulo, item_category: "producto_digital", ...(value !== undefined ? { price: value } : {}) }],
+  });
+  try {
+    localStorage.setItem(marca, "1");
+  } catch {
+    // ídem
+  }
+}
+
+/** Alguien pulsó «Comprar en Amazon» de un libro (la venta pasa fuera de aquí). */
+export function medirClicAmazon(slug: string) {
+  gtag("event", "select_promotion", { promotion_name: "amazon", item_id: slug, item_category: "producto_digital" });
+}

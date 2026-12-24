@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "../components/Container";
 import { PestanasLegales, URL_SUSCRIPCION_PLATAFORMA } from "../legal/_components/legal";
 
-const LAST_UPDATED = "4 de diciembre de 2026";
+const LAST_UPDATED = "24 de diciembre de 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -263,7 +263,9 @@ export default function TerminosPage() {
                 clases o dentro de los primeros 3 días naturales de su cohorte —de su fecha de
                 apertura, si su plan tiene una, o de su fecha de pago, en los planes que
                 empiezan el mismo día—; las renovaciones y reinscripciones no son
-                reembolsables.
+                reembolsables, y los libros y productos digitales (como el Handbook) comprados en
+                este sitio no tienen reembolso (los comprados en Amazon se rigen por la
+                política de Amazon).
               </p>
             </Section>
 

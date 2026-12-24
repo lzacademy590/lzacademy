@@ -4,6 +4,7 @@ import LogoDeMarca from "./LogoDeMarca";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLibroDestacado, nombreCortoDelLibro } from "../hooks/useProductosDigitales";
 
 /*
   Barra del sitio simple (2026-11-18, HU-LZ-EMB criterio 11):
@@ -13,10 +14,13 @@ import { usePathname } from "next/navigation";
   el logo), "Interés", "Cómo funciona" (vive dentro de Método) y "Historia" /
   "Fundación LZ" (viven en Nosotros). Lo de alumnos (suscripción, horario,
   renovar, legal) va SOLO en el pie: aquí competía con el botón de los nuevos.
+
+  ⚠️ Con un libro a la venta (Admin › Productos digitales) se añade una quinta,
+  «Handbook», que lleva a /libros. Sin libro no se anuncia nada que no se vende.
 */
 const URL_PLATAFORMA = "https://app.lainz590.com/login";
 
-const navItems = [
+const NAV_FIJO = [
   { href: "/metodo", label: "Método" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/paso-tres", label: "Planes" },
@@ -40,6 +44,10 @@ function IconX(props: React.SVGProps<SVGSVGElement>) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const libro = useLibroDestacado();
+  const navItems = libro
+    ? [...NAV_FIJO.slice(0, 2), { href: "/libros", label: nombreCortoDelLibro(libro) }, ...NAV_FIJO.slice(2)]
+    : NAV_FIJO;
   const pathname = usePathname();
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
 
