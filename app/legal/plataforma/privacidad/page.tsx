@@ -49,8 +49,9 @@ export default function PrivacidadPlataformaPage() {
       <Section title="1. Qué datos tratamos">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Cuenta y contacto:</strong> nombre, correo electrónico, teléfono (si
-            lo das), contraseña (guardada cifrada, nunca en texto legible).
+            <strong>Cuenta y contacto:</strong> nombre, correo electrónico, celular (y si
+            lo confirmaste con el código que te mandamos por WhatsApp), contraseña
+            (guardada cifrada, nunca en texto legible).
           </li>
           <li>
             <strong>Perfil:</strong> nivel de inglés, fecha de nacimiento, zona horaria,
@@ -77,6 +78,10 @@ export default function PrivacidadPlataformaPage() {
           </li>
           <li>
             <strong>Juegos:</strong> partidas, monedas y artículos de la tienda.
+          </li>
+          <li>
+            <strong>WhatsApp:</strong> si aceptaste o no que te escribamos, los mensajes
+            que nos mandas y los que te mandamos, y si te llegaron y los leíste.
           </li>
           <li>
             <strong>Pagos:</strong> identificadores de cliente, pago y suscripción de
@@ -107,6 +112,10 @@ export default function PrivacidadPlataformaPage() {
             inteligencia artificial (sección 3).
           </li>
           <li>Organizar tus clases en vivo y avisarte antes de que empiecen.</li>
+          <li>
+            Confirmar tu celular y ayudarte a recuperar tu contraseña con un código por
+            WhatsApp, y, si lo aceptaste, escribirte por WhatsApp.
+          </li>
           <li>
             Mostrar tu perfil y tus publicaciones a otros estudiantes en la comunidad.
           </li>
@@ -140,7 +149,9 @@ export default function PrivacidadPlataformaPage() {
           </li>
           <li>
             <strong>Anthropic (Claude):</strong> la foto de tu cuaderno, para comprobar
-            que es una foto de tu trabajo.
+            que es una foto de tu trabajo; y el texto de los mensajes que nos mandas por
+            WhatsApp, para elegir cuál de nuestras respuestas a preguntas frecuentes te
+            sirve (si el asistente está encendido).
           </li>
           <li>
             <strong>ElevenLabs:</strong> el texto de las lecciones, para generar su audio.
@@ -167,6 +178,10 @@ export default function PrivacidadPlataformaPage() {
             documentos) y de videos.
           </li>
           <li><strong>Resend</strong> — envío de correos.</li>
+          <li>
+            <strong>Meta (WhatsApp)</strong> — mensajes y códigos por WhatsApp: tu
+            celular, tu nombre y el texto de los mensajes.
+          </li>
           <li><strong>Zoom</strong> — clases en vivo.</li>
           <li>
             <strong>Google</strong> — inteligencia artificial (sección 3) y Google
@@ -194,6 +209,12 @@ export default function PrivacidadPlataformaPage() {
             durante los 7 días siguientes, aunque su estudiante ya haya salido. El
             equipo de la Academia puede leer cualquier grupo. Los mensajes privados entre
             estudiantes no los lee, salvo los que alguien le reporta.
+          </li>
+          <li>
+            <strong>WhatsApp:</strong> las conversaciones con el número de la Academia
+            las lee y las contesta el equipo de la Academia. Un asistente automático
+            puede contestar antes las preguntas frecuentes, con respuestas escritas por
+            el equipo.
           </li>
           <li>
             <strong>Reportes:</strong> si reportas un mensaje, guardamos con tu reporte
@@ -276,6 +297,16 @@ export default function PrivacidadPlataformaPage() {
           recordatorios que solo llegan como notificación (por ejemplo, de tus clases o
           de las palabras que te quedan por repasar). Las notificaciones push son
           opcionales y se activan por dispositivo.
+        </p>
+        <p>
+          Por WhatsApp te mandamos el código para confirmar tu celular o recuperar tu
+          contraseña. Además te escribimos solo si lo aceptaste (al comprar, en la
+          Plataforma o en Configuración). Detrás del número de la Academia hay un
+          equipo de personas que lee y contesta tus mensajes; algunos avisos los deja
+          programados ese equipo, y las preguntas frecuentes puede contestarlas un
+          asistente automático que se presenta como tal (escribe PERSONA para hablar
+          con el equipo). Respondiendo BAJA, o desde Configuración, dejas de
+          recibirlos.
         </p>
       </Section>
 
