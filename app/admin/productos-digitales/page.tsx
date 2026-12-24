@@ -174,6 +174,7 @@ export default function ProductosDigitalesPage() {
   const [productos, setProductos] = useState<Producto[] | null>(null);
   const [ventaActiva, setVentaActiva] = useState(true);
   const [compras, setCompras] = useState<Compra[] | null>(null);
+  const [errorCompras, setErrorCompras] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   // null = ninguno abierto; "nuevo" = creando; si no, el id del que se edita.
   const [abierto, setAbierto] = useState<string | null>(null);
@@ -197,7 +198,14 @@ export default function ProductosDigitalesPage() {
       const d1 = await r1.json();
       setProductos(d1.productos as Producto[]);
       setVentaActiva(Boolean(d1.ventaActiva));
-      setCompras(r2.ok ? ((await r2.json()).compras as Compra[]) : []);
+      if (r2.ok) {
+        setCompras((await r2.json()).compras as Compra[]);
+        setErrorCompras(null);
+      } else {
+        // Un 429 o un 500 NO es «todavía no hay compras»: escondería las que hay.
+        setCompras(null);
+        setErrorCompras(`No se pudieron cargar las compras (${r2.status}).`);
+      }
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : "Error de red");
     }
@@ -428,7 +436,9 @@ export default function ProductosDigitalesPage() {
             )}
           </Tarjeta>
         ) : (
-          <>
+          // Mientras guarda, el editor no se puede tocar ni cambiar de producto:
+          // la respuesta pisaría lo escrito después o reabriría el anterior.
+          <div inert={guardando} className={`flex flex-col gap-5 ${guardando ? "opacity-60" : ""}`}>
             <div>
               <button type="button" onClick={() => abrir(null)} className="text-sm font-semibold text-falu-red-700 hover:underline">
                 ← Todos los productos
@@ -613,7 +623,8 @@ export default function ProductosDigitalesPage() {
                     <input
                       type="checkbox"
                       checked={borrador.activo}
-                      disabled={!actual?.tienePdf && !borrador.amazonUrl.trim()}
+                      // Solo se bloquea ACTIVARLO sin PDF ni Amazon; desmarcarlo siempre se puede.
+                      disabled={!borrador.activo && !actual?.tienePdf && !borrador.amazonUrl.trim()}
                       onChange={(e) => set("activo", e.target.checked)}
                       className="mt-1 h-4 w-4 accent-falu-red-700"
                     />
@@ -642,12 +653,14 @@ export default function ProductosDigitalesPage() {
                 </div>
               </div>
             </Tarjeta>
-          </>
+          </div>
         )}
 
         {abierto === null && (
           <Tarjeta titulo="Compras" descripcion="Las últimas 500. Un reembolso total en Stripe corta la descarga solo." abierta={true}>
-            {!compras || compras.length === 0 ? (
+            {errorCompras ? (
+              <ErrorState message={errorCompras} onRetry={cargar} />
+            ) : !compras || compras.length === 0 ? (
               <Vacio>Todavía no hay compras.</Vacio>
             ) : (
               <table className="w-full text-sm">

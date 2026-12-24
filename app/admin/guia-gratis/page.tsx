@@ -93,6 +93,9 @@ export default function GuiaGratisPage() {
 
   async function guardar() {
     if (!borrador) return;
+    // Lo que se envía. Si el admin sigue escribiendo mientras llega la
+    // respuesta, su borrador NO se pisa: sigue con «cambios sin guardar».
+    const enviado = borrador;
     setGuardando(true);
     try {
       const t = await token(router);
@@ -113,7 +116,7 @@ export default function GuiaGratisPage() {
         return;
       }
       setGuia(cuerpo as Guia);
-      setBorrador(cuerpo as Guia);
+      setBorrador((ahora) => (ahora === enviado ? (cuerpo as Guia) : ahora));
       toast.exito("Guardado. En el sitio se ve en 1 minuto, o al recargar.");
     } catch {
       toast.error("No se pudo conectar con el servidor. No se cambió nada.");

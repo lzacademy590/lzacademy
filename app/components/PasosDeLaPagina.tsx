@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /*
   La guía de secciones (2026-12-24): un "paso a paso" vertical que
@@ -59,6 +59,12 @@ function irA(destino: number | HTMLElement) {
       ? destino
       : destino.getBoundingClientRect().top + window.scrollY - ALTO_DE_LA_BARRA + 1;
   window.scrollTo({ top, behavior: suave ? "smooth" : "auto" });
+  // El foco va a la sección: si no, el botón de la lista que se pulsó
+  // desaparece y quien navega con teclado vuelve al principio de la página.
+  if (typeof destino !== "number") {
+    if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+    destino.focus({ preventScroll: true });
+  }
 }
 
 export default function PasosDeLaPagina({
@@ -80,6 +86,20 @@ export default function PasosDeLaPagina({
   const [actual, setActual] = useState(0);
   const [visible, setVisible] = useState(false);
   const [abierta, setAbierta] = useState(false); // la lista del móvil
+  const disparador = useRef<HTMLButtonElement>(null);
+  const lista = useRef<HTMLElement>(null);
+  // Al abrir, el foco entra en la lista (en la sección actual): el disparador va
+  // DESPUÉS en el DOM y con el siguiente Tab se saldría de ella.
+  useEffect(() => {
+    if (!abierta) return;
+    const el = lista.current?.querySelector<HTMLButtonElement>("[aria-current]") ?? lista.current?.querySelector("button");
+    el?.focus();
+  }, [abierta]);
+  /** Cierra la lista y devuelve el foco al disparador. */
+  const cerrar = () => {
+    setAbierta(false);
+    disparador.current?.focus();
+  };
   const [abajo, setAbajo] = useState(16); // px desde el borde de abajo (móvil)
 
   // Las secciones: al montar y cada vez que la página cambia (la guía o el libro
@@ -153,7 +173,11 @@ export default function PasosDeLaPagina({
   // Esc cierra la lista del móvil.
   useEffect(() => {
     if (!abierta) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAbierta(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAbierta(false);
+      disparador.current?.focus();
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [abierta]);
@@ -245,15 +269,16 @@ export default function PasosDeLaPagina({
               type="button"
               aria-label="Cerrar la lista de secciones"
               className="fixed inset-0 -z-10 cursor-default bg-lz-ink/20"
-              onClick={() => setAbierta(false)}
+              onClick={cerrar}
             />
             <nav
+              ref={lista}
               aria-label={etiqueta}
               className="mb-3 max-h-[70vh] w-[260px] overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_16px_48px_-12px_rgba(46,8,70,0.45)]"
             >
               <BotonDeLista
                 onClick={() => {
-                  setAbierta(false);
+                  cerrar();
                   irA(0);
                 }}
               >
@@ -277,7 +302,7 @@ export default function PasosDeLaPagina({
               </ol>
               <BotonDeLista
                 onClick={() => {
-                  setAbierta(false);
+                  cerrar();
                   alFinal();
                 }}
               >
@@ -287,6 +312,7 @@ export default function PasosDeLaPagina({
           </>
         )}
         <button
+          ref={disparador}
           type="button"
           onClick={() => setAbierta((v) => !v)}
           aria-expanded={abierta}

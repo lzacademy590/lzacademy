@@ -91,6 +91,13 @@ function normalizar(b: unknown): ProductoDigital[] {
     .filter((p) => p.seVendeAqui || p.amazonUrl);
 }
 
+/*
+  Todos los que muestran el catálogo (el menú, el inicio, /libros) se enteran
+  de cada lectura nueva: si «Reintentar» de /libros funciona, el menú también
+  pasa a enseñar el libro. Un fallo solo llega como `null`.
+*/
+const oyentes = new Set<(l: ProductoDigital[] | null) => void>();
+
 function leer(): Promise<ProductoDigital[] | null> {
   if (ultima && Date.now() - ultima.en < TTL_MS) return Promise.resolve(ultima.valor);
   if (enVuelo) return enVuelo;
@@ -109,6 +116,10 @@ function leer(): Promise<ProductoDigital[] | null> {
       return valor;
     })
     .catch(() => null)
+    .then((valor) => {
+      oyentes.forEach((f) => f(valor));
+      return valor;
+    })
     .finally(() => {
       clearTimeout(techo);
       enVuelo = null;
@@ -131,14 +142,15 @@ export function useProductosDigitalesConEstado(): { productos: ProductoDigital[]
   const [fallo, setFallo] = useState(false);
   const [intento, setIntento] = useState(0);
   useEffect(() => {
-    let vivo = true;
-    leer().then((l) => {
-      if (!vivo) return;
-      setFallo(l === null);
-      setLista(l ?? []);
-    });
+    // Un fallo no borra lo que ya se ve: solo cuenta como fallo si nunca hubo lista.
+    const aplicar = (l: ProductoDigital[] | null) => {
+      setFallo(l === null && !ultima);
+      setLista((antes) => l ?? antes ?? []);
+    };
+    oyentes.add(aplicar);
+    leer().then(aplicar);
     return () => {
-      vivo = false;
+      oyentes.delete(aplicar);
     };
   }, [intento]);
   return { productos: lista, fallo, reintentar: () => setIntento((n) => n + 1) };
