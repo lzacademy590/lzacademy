@@ -8,23 +8,23 @@ import InicioPage from "./inicio/iniciopage";
 import { URL_DEL_SITIO } from "@/app/lib/sitio";
 
 export const metadata: Metadata = {
-  title: "Lainz 590 | Aprende inglés rápido y con propósito",
+  title: "LainZ590 | Diseña tu vida. Entrena tu cerebro. Vive el idioma.",
   description:
-    "Aprende inglés en 90 días con LZ English Academy usando el Método 590. Sesiones diarias, speaking real y planes Essential y Premium adaptados a tu nivel.",
+    "Aprende inglés con el Método 590: 5 sesiones al día en nuestra plataforma, desde 30 minutos al día, clases en vivo y una comunidad que te acompaña. De principiante a B2.",
   alternates: {
     canonical: `${URL_DEL_SITIO}/`,
   },
   openGraph: {
-    title: "Lainz 590 | Aprende inglés rápido y con propósito",
+    title: "LainZ590 | Diseña tu vida. Entrena tu cerebro. Vive el idioma.",
     description:
-      "Transforma tu inglés en 90 días con el Método 590: sesiones guiadas, speaking real y planes adaptados a tu nivel.",
+      "El Método 590: 5 sesiones al día, a tu ritmo, con clases en vivo y una comunidad que te acompaña. De principiante a B2.",
     url: `${URL_DEL_SITIO}/`,
     images: [{ url: `${URL_DEL_SITIO}/og-image.png`, width: 1200, height: 630 }],
   },
   twitter: {
-    title: "Lainz 590 | Aprende inglés rápido y con propósito",
+    title: "LainZ590 | Diseña tu vida. Entrena tu cerebro. Vive el idioma.",
     description:
-      "Transforma tu inglés en 90 días con el Método 590: sesiones guiadas, speaking real y planes adaptados a tu nivel.",
+      "El Método 590: 5 sesiones al día, a tu ritmo, con clases en vivo y una comunidad que te acompaña. De principiante a B2.",
     images: [`${URL_DEL_SITIO}/og-image.png`],
   },
 };

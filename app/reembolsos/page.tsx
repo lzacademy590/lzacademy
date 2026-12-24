@@ -4,7 +4,7 @@ import { PestanasLegales, URL_SUSCRIPCION_PLATAFORMA } from "../legal/_component
 
 // ⚠️ Esta política es UNA para el sitio web y la plataforma (ver `app/legal/`):
 // no se duplica en `/legal/plataforma`, se enlaza desde las dos vistas.
-const LAST_UPDATED = "4 de diciembre de 2026";
+const LAST_UPDATED = "24 de diciembre de 2026";
 
 // TODO (pendiente de decisión del dueño): definir el tratamiento de la comisión de Stripe
 // en reembolsos. Stripe NO devuelve la comisión original (~2.9% + $0.30) al hacer un refund.
@@ -99,6 +99,11 @@ export default function ReembolsosPage() {
                 <li>
                   Las <strong>renovaciones</strong> y reinscripciones <strong>no</strong> tienen
                   garantía de reembolso.
+                </li>
+                <li>
+                  Los <strong>libros y productos digitales</strong> (como el Handbook) que compras
+                  en este sitio <strong>no tienen reembolso</strong>: se entregan al instante. Si
+                  lo compras en Amazon, rige la política de Amazon.
                 </li>
                 <li>
                   Solicítalo a{" "}
@@ -205,7 +210,29 @@ export default function ReembolsosPage() {
               </p>
             </Section>
 
-            <Section title="5. Cómo solicitar un reembolso">
+            {/* Decisión del negocio (2026-12-24): el Handbook y los demás productos
+                digitales NO tienen reembolso. Las dos salvedades (cobro duplicado o
+                archivo que no se pudo entregar) no son una garantía: son fallos
+                nuestros, y el panel corta la descarga sola si se reembolsa. */}
+            <Section title="5. Libros y productos digitales">
+              <p>
+                Los libros y demás productos digitales que vendemos en el sitio (por ejemplo,{" "}
+                <em>The 590 Lifestyle Handbook</em>) <strong>no tienen reembolso</strong>. Se
+                entregan al instante, por correo, con un enlace de descarga, así que{" "}
+                <strong>la garantía de 3 días no se aplica</strong> a estas compras.
+              </p>
+              <p>
+                Solo te devolvemos el pago si te <strong>cobramos dos veces</strong> por error o si{" "}
+                <strong>no podemos entregarte el archivo</strong>. Si se devuelve, el enlace de
+                descarga deja de funcionar.
+              </p>
+              <p>
+                Si compras el libro en <strong>Amazon</strong>, la compra es con Amazon: se rige
+                por su precio y por su política de devoluciones, no por esta.
+              </p>
+            </Section>
+
+            <Section title="6. Cómo solicitar un reembolso">
               <p>
                 Envía tu solicitud a{" "}
                 <a
@@ -226,7 +253,7 @@ export default function ReembolsosPage() {
               </p>
             </Section>
 
-            <Section title="6. Efecto del reembolso">
+            <Section title="7. Efecto del reembolso">
               <p>
                 Al otorgarse un reembolso, <strong>se cancela también tu suscripción</strong> y
                 se retira el acceso de tu plan, incluyendo la salida de la comunidad de WhatsApp.
@@ -243,7 +270,7 @@ export default function ReembolsosPage() {
               </p>
             </Section>
 
-            <Section title="7. Excepciones">
+            <Section title="8. Excepciones">
               <p>
                 No se otorgan reembolsos en casos de uso indebido del Servicio, incumplimiento de
                 nuestros Términos y Condiciones, o conducta que vulnere las normas de convivencia
@@ -264,7 +291,7 @@ export default function ReembolsosPage() {
               </p>
             </Section>
 
-            <Section title="8. Contacto">
+            <Section title="9. Contacto">
               <p>Para cualquier consulta sobre esta Política, escríbenos a:</p>
               <p>
                 <a

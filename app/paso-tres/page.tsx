@@ -14,6 +14,7 @@ import { useStartDates } from "@/app/hooks/useStartDates";
 import ConfianzaDeCompra from "@/app/components/ConfianzaDeCompra";
 import { unidadDePrecio, notaDeCobro } from "@/app/components/PrecioDelPlan";
 import ProgresoDelEmbudo from "@/app/components/ProgresoDelEmbudo";
+import PasosDeLaPagina from "@/app/components/PasosDeLaPagina";
 import {
   usePlanesDelCatalogo,
   useCatalogoDePlanes,
@@ -778,7 +779,10 @@ function PasosTresContent() {
   const volverAlPaso1 = `/paso-uno?nivel=${encodeURIComponent(nivel)}&dificultades=${encodeURIComponent(dificultades)}`;
 
   return (
-    <main className="min-h-[calc(100dvh-72px)] bg-lz-lila pb-44">
+    <main className="min-h-[calc(100dvh-72px)] bg-lz-lila pb-12">
+      {/* Un paso por plan. En móvil la píldora se pone encima de la barra fija de
+          «Continuar» (data-barra-continuar), midiéndola. */}
+      <PasosDeLaPagina aparecerTras={0.15} encimaDe="[data-barra-continuar]" etiqueta="Planes de la página" movil={false} />
       <div className="lz-wrap flex max-w-[960px] flex-col gap-6 pt-10">
         <ProgresoDelEmbudo paso={2} />
         <div className="flex flex-col gap-2.5">
@@ -828,6 +832,7 @@ function PasosTresContent() {
             return (
               <article
                 key={plan.id}
+                data-paso={nombreDe(plan)}
                 className={`lz-card overflow-hidden ${on ? "border-lz-grape shadow-[0_0_0_3px_var(--color-lz-lila2)]" : ""}`}
               >
                 {rec && (
@@ -937,7 +942,7 @@ function PasosTresContent() {
       </div>
 
       {!(cartaElegida && claveCobrada) && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-lz-bd bg-white/95 backdrop-blur">
+        <div data-barra-continuar className="fixed inset-x-0 bottom-0 z-40 border-t border-lz-bd bg-white/95 backdrop-blur">
           <div className="lz-wrap flex max-w-[960px] flex-wrap items-center gap-3 py-3">
             <p className="min-w-0 flex-1 basis-[240px] text-[15px] font-semibold text-lz-ink2">
               Elige un plan para continuar
@@ -950,7 +955,7 @@ function PasosTresContent() {
       )}
 
       {cartaElegida && claveCobrada && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-lz-bd bg-white/95 backdrop-blur">
+        <div data-barra-continuar className="fixed inset-x-0 bottom-0 z-40 border-t border-lz-bd bg-white/95 backdrop-blur">
           <div className="lz-wrap flex max-w-[960px] flex-wrap items-center gap-3 py-3">
             <div className="flex min-w-0 flex-1 basis-[240px] flex-col">
               <b className="text-[16px]">

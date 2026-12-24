@@ -125,6 +125,8 @@ const navGroups: NavGroup[] = [
     title: "Configuración",
     items: [
       { label: "Marca", href: "/admin/marca", icon: ICON.doc },
+      { label: "Guía gratis", href: "/admin/guia-gratis", icon: ICON.doc },
+      { label: "Productos digitales", href: "/admin/productos-digitales", icon: ICON.doc },
       { label: "Contenido", href: "/admin/contenido", icon: ICON.doc },
       { label: "Textos de los correos", href: "/admin/correo-interes", icon: ICON.mail },
       { label: "Fechas de inicio", href: "/admin/fechas", icon: ICON.calendar },
