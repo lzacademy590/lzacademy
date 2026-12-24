@@ -9,6 +9,7 @@ import { leerRespuesta, MENSAJE_SATURADO } from "@/app/lib/respuesta-del-backend
 import { medirInicioDePago } from "@/app/lib/analitica";
 import { CORREO_DE_CONTACTO } from "@/app/lib/sitio";
 import { notaDeCobro } from "@/app/components/PrecioDelPlan";
+import { telefonoConPrefijo } from "@/app/lib/telefono-whatsapp";
 
 interface StudentData {
   full_name: string;
@@ -94,6 +95,11 @@ export default function PagoEstudiantesPage() {
   // Código de descuento (solo para planes elegibles). Quién lo es sale de
   // `planesDeCheckout`, que lo DERIVA de `recurring`: el backend rechaza
   // descuentos en suscripciones (`DISCOUNTS_FOR_SUBSCRIPTIONS = false`).
+  // Celular (obligatorio) y permiso de WhatsApp (opcional), como en la compra
+  // normal (2026-12-18): en la plataforma el alumno solo tiene que verificarlo.
+  const [telefono, setTelefono] = useState("");
+  const [telefonoError, setTelefonoError] = useState(false);
+  const [quiereWhatsapp, setQuiereWhatsapp] = useState(false);
   const [discountCode, setDiscountCode] = useState("");
   const [validatingDiscount, setValidatingDiscount] = useState(false);
   const [discountError, setDiscountError] = useState("");
@@ -198,6 +204,8 @@ export default function PagoEstudiantesPage() {
             : "",
           description: descripcionDeCheckout(planActual),
           discountCode: appliedDiscount ? appliedDiscount.code : undefined,
+          phone: telefono.trim(),
+          ...(quiereWhatsapp ? { whatsapp: true } : {}),
         }),
       });
       const { data, saturado } = await leerRespuesta(res);
@@ -237,6 +245,12 @@ export default function PagoEstudiantesPage() {
     // el mismo día del pago, así que su recompra no depende de que haya una fecha
     // especial abierta.
     if (needsCohorte && !interestDate) { setFormError("Selecciona una fecha de inicio."); return; }
+    if (!telefonoConPrefijo(telefono)) {
+      setTelefonoError(true);
+      setFormError("Escribe tu celular con el código de tu país (por ejemplo +504 9988 7766).");
+      document.getElementById("telefono-whatsapp")?.focus();
+      return;
+    }
     setFormError("");
     // Con suscripción recurrente viva:
     //  - Personalizado (pago único) → alerta (se permite, pero la sub no se cancela sola)
@@ -576,6 +590,47 @@ export default function PagoEstudiantesPage() {
                 {discountError && <p className="mt-1.5 text-xs text-red-600">{discountError}</p>}
               </div>
             )}
+
+            {/* Celular (2026-12-18): OBLIGATORIO, como en la compra normal. En la
+                plataforma el alumno lo verifica con un código por WhatsApp; también
+                le sirve para recuperar la contraseña. La casilla es el permiso. */}
+            <div>
+              <label htmlFor="telefono-whatsapp" className="block text-sm font-semibold text-zinc-700 mb-1.5">
+                Tu celular de WhatsApp, con el código de tu país
+              </label>
+              <input
+                id="telefono-whatsapp"
+                name="telefono"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required
+                maxLength={32}
+                value={telefono}
+                onChange={(e) => { setTelefono(e.target.value.replace(/[^\d\s+()-]/g, "").slice(0, 32)); setTelefonoError(false); setFormError(""); }}
+                placeholder="+504 9988 7766"
+                aria-invalid={telefonoError || undefined}
+                aria-describedby="telefono-whatsapp-ayuda"
+                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 transition focus:outline-none focus:ring-2 focus:ring-falu-red-400 focus:border-transparent focus:bg-white hover:border-zinc-300"
+              />
+              <p id="telefono-whatsapp-ayuda" className={`mt-1.5 text-xs ${telefonoError ? "font-semibold text-red-700" : "text-zinc-500"}`}>
+                {telefonoError
+                  ? "Escribe tu número con el código de tu país, empezando por + o por 00."
+                  : "Por ejemplo +504 9988 7766. En la plataforma te mandaremos un código para confirmarlo; también te sirve para recuperar tu contraseña."}
+              </p>
+            </div>
+
+            <label className={`flex items-start gap-2.5 cursor-pointer select-none rounded-xl border px-4 py-3 transition ${quiereWhatsapp ? "border-emerald-300 bg-emerald-50" : "border-zinc-200"}`}>
+              <input
+                type="checkbox"
+                checked={quiereWhatsapp}
+                onChange={(e) => setQuiereWhatsapp(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 text-emerald-700 focus:ring-emerald-600"
+              />
+              <span className="text-xs leading-relaxed text-zinc-600">
+                <span className="font-semibold text-zinc-800">Escríbanme por WhatsApp</span> (opcional): avisos de mi clase en vivo, de mi pago y un recordatorio si dejo de estudiar unos días. Me doy de baja cuando quiera respondiendo BAJA.
+              </span>
+            </label>
 
             {formError && (
               <div className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 px-4 py-3">

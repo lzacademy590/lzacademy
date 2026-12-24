@@ -1,5 +1,6 @@
 "use client";
 
+import { telefonoConPrefijo } from "@/app/lib/telefono-whatsapp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStartDates } from "../hooks/useStartDates";
 import { useLevelAvailability } from "../hooks/useLevelAvailability";
@@ -136,6 +137,11 @@ const PaymentForm = ({
     });
     const [error, setError] = useState("");
     const [accepted, setAccepted] = useState(false);
+    // WhatsApp (2026-12-18): el celular se pide SIEMPRE y la casilla del permiso
+    // es OPCIONAL: sin el sí, la academia no le escribe primero por WhatsApp.
+    const [quiereWhatsapp, setQuiereWhatsapp] = useState(false);
+    const [telefono, setTelefono] = useState("");
+    const [telefonoError, setTelefonoError] = useState(false);
     const [horarios, setHorarios] = useState<HorarioDeClase[]>([]);
     const [horariosEstado, setHorariosEstado] = useState<"inactivo" | "cargando" | "listo" | "fallo">("inactivo");
     const [horariosVersion, setHorariosVersion] = useState(0);
@@ -388,6 +394,14 @@ const PaymentForm = ({
                 : "Elige uno de estos horarios para continuar.");
             return;
         }
+        // El celular es OBLIGATORIO para todos (2026-12-18): en la plataforma solo
+        // tendrá que verificarlo con un código. La casilla de WhatsApp es aparte.
+        if (!telefonoConPrefijo(telefono)) {
+            setTelefonoError(true);
+            setError("Escribe tu celular con el código de tu país (por ejemplo +504 9988 7766).");
+            document.getElementById("telefono-whatsapp")?.focus();
+            return;
+        }
         if (!accepted) {
             setError(needsCohorte
                 ? "Debes aceptar los términos y confirmar tu fecha de inicio"
@@ -441,6 +455,8 @@ const PaymentForm = ({
                     })(),
                     description: descripcionDeCheckout(planActual),
                     motive: selectedDificultades || "no especificado",
+                    phone: telefono.trim(),
+                    ...(quiereWhatsapp ? { whatsapp: true } : {}),
                     ...(llaveDeAcceso ? { llaveDeAcceso } : {}),
                 }),
             });
@@ -1025,6 +1041,47 @@ const PaymentForm = ({
                                 </p>
                             </div>
                         )}
+
+                        {/* Celular (2026-12-18): OBLIGATORIO para todos. En la plataforma el
+                            alumno lo verifica con un código por WhatsApp; sirve también para
+                            recuperar la contraseña. Sin el código del país no vale. */}
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="telefono-whatsapp" className="text-sm font-semibold text-zinc-800">Tu celular de WhatsApp, con el código de tu país *</label>
+                            <input
+                                id="telefono-whatsapp"
+                                name="telefono"
+                                type="tel"
+                                inputMode="tel"
+                                autoComplete="tel"
+                                required
+                                maxLength={32}
+                                value={telefono}
+                                onChange={(e) => { setTelefono(e.target.value.replace(/[^\d\s+()-]/g, "").slice(0, 32)); setTelefonoError(false); setError(""); }}
+                                placeholder="+504 9988 7766"
+                                aria-invalid={telefonoError || undefined}
+                                aria-describedby="telefono-whatsapp-ayuda"
+                                className="w-full max-w-xs rounded-lg border border-zinc-300 bg-white px-3 py-3 text-sm text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            />
+                            <p id="telefono-whatsapp-ayuda" className={`text-xs ${telefonoError ? "font-semibold text-red-700" : "text-zinc-500"}`}>
+                                {telefonoError
+                                    ? "Escribe tu número con el código de tu país, empezando por + o por 00."
+                                    : "Por ejemplo +504 9988 7766. En la plataforma te mandaremos un código para confirmarlo; también te sirve para recuperar tu contraseña."}
+                            </p>
+                        </div>
+
+                        {/* WhatsApp (2026-12-18): el PERMISO para escribirle, opcional y
+                            desmarcado. Aparte del celular, que se pide siempre. */}
+                        <label className={`flex items-start gap-2.5 cursor-pointer select-none rounded-xl border px-4 py-3 transition ${quiereWhatsapp ? "border-emerald-300 bg-emerald-50" : "border-zinc-200"}`}>
+                            <input
+                                type="checkbox"
+                                checked={quiereWhatsapp}
+                                onChange={(e) => { setQuiereWhatsapp(e.target.checked); setError(""); }}
+                                className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 text-emerald-700 focus:ring-emerald-600"
+                            />
+                            <span className="text-xs leading-relaxed text-zinc-600">
+                                <span className="font-semibold text-zinc-800">Escríbanme por WhatsApp</span> (opcional): avisos de mi clase en vivo, de mi pago y un recordatorio si dejo de estudiar unos días. Me doy de baja cuando quiera respondiendo BAJA.
+                            </span>
+                        </label>
 
                         {/* Confirmación de términos + fecha (clickwrap: aceptación activa y registrada) */}
                         <label className={`flex items-start gap-2.5 cursor-pointer select-none rounded-xl border px-4 py-3 transition ${accepted ? "border-falu-red-300 bg-falu-red-50" : "border-zinc-200"}`}>
