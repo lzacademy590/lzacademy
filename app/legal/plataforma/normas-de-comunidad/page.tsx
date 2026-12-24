@@ -155,7 +155,7 @@ export default function NormasDeComunidadPage() {
         Es la razón de ser de esta sección: la instructora no está obligada a seguir
         enseñando a quien la trata mal, y eso no puede convertirse en un reembolso.
         La enlazan: Términos de la plataforma §7.5 y §12.1, Términos del sitio §8 y
-        Reembolsos §7. Si cambia la regla, cambian los cinco.
+        Reembolsos §8 (era §7 hasta el 2026-12-24). Si cambia la regla, cambian los cinco.
       */}
       <Section title="6. Comportamiento con tu instructora y en las clases">
         <p>
