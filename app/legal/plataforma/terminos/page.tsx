@@ -129,8 +129,11 @@ export default function TerminosPlataformaPage() {
           Detrás de ese número hay un equipo de personas de la Academia: lee lo que nos
           escribes y te responde. Las preguntas frecuentes (precios, horarios, cómo
           entrar) puede contestarlas al momento un asistente automático, que se
-          presenta como tal y solo usa respuestas escritas por el equipo; si no sabe la
-          respuesta, o escribes PERSONA, avisa al equipo y te contesta una persona.
+          presenta como tal y redacta su respuesta con la información que el equipo
+          escribió en sus preguntas frecuentes (si lo que redacta trae un número, un
+          enlace o un correo que no está ahí, no lo envía); si no sabe la respuesta, o
+          escribes PERSONA, avisa al equipo y te contesta una persona. Es un asistente
+          automático y puede equivocarse: lo que vale es lo que te confirme el equipo.
           Algunos avisos (que tu clase está por empezar, que un
           pago no pasó, un recordatorio si dejas de estudiar unos días) los deja
           programados ese equipo y salen a su hora. Puedes dejar de recibir mensajes
