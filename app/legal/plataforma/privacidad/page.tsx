@@ -150,8 +150,8 @@ export default function PrivacidadPlataformaPage() {
           <li>
             <strong>Anthropic (Claude):</strong> la foto de tu cuaderno, para comprobar
             que es una foto de tu trabajo; y el texto de los mensajes que nos mandas por
-            WhatsApp, para elegir cuál de nuestras respuestas a preguntas frecuentes te
-            sirve (si el asistente está encendido).
+            WhatsApp, para redactar la respuesta con la información de nuestras
+            preguntas frecuentes (si el asistente está encendido).
           </li>
           <li>
             <strong>ElevenLabs:</strong> el texto de las lecciones, para generar su audio.
@@ -213,8 +213,8 @@ export default function PrivacidadPlataformaPage() {
           <li>
             <strong>WhatsApp:</strong> las conversaciones con el número de la Academia
             las lee y las contesta el equipo de la Academia. Un asistente automático
-            puede contestar antes las preguntas frecuentes, con respuestas escritas por
-            el equipo.
+            puede contestar antes las preguntas frecuentes, redactando con la
+            información que escribió el equipo.
           </li>
           <li>
             <strong>Reportes:</strong> si reportas un mensaje, guardamos con tu reporte
