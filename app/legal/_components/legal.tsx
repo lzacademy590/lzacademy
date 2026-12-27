@@ -39,7 +39,7 @@ export const URL_SUSCRIPCION_PLATAFORMA = "https://app.lainz590.com/settings/sub
  * alumno aceptó un texto que no es el que leyó.
  */
 export const VERSIONES_PLATAFORMA = {
-  terminos: "2026-12-24.2",
+  terminos: "2026-12-26",
   privacidad: "2026-12-24.2",
   normas: "2026-10-09",
 } as const;
@@ -111,10 +111,13 @@ export function Correo() {
 export function DocumentoLegal({
   titulo,
   version,
+  fecha = FECHA_PLATAFORMA,
   children,
 }: {
   titulo: string;
   version: string;
+  /** Solo si este documento cambió después que los demás. */
+  fecha?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -131,7 +134,7 @@ export function DocumentoLegal({
               {titulo}
             </h1>
             <p className="mt-4 text-sm text-zinc-500">
-              Última actualización: {FECHA_PLATAFORMA} · Versión {version}
+              Última actualización: {fecha} · Versión {version}
             </p>
           </div>
         </Container>
