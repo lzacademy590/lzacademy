@@ -39,12 +39,12 @@ export const URL_SUSCRIPCION_PLATAFORMA = "https://app.lainz590.com/settings/sub
  * alumno aceptó un texto que no es el que leyó.
  */
 export const VERSIONES_PLATAFORMA = {
-  terminos: "2026-12-26",
-  privacidad: "2026-12-24.2",
+  terminos: "2026-12-26.2",
+  privacidad: "2026-12-26.2",
   normas: "2026-10-09",
 } as const;
 
-export const FECHA_PLATAFORMA = "24 de diciembre de 2026";
+export const FECHA_PLATAFORMA = "26 de diciembre de 2026";
 
 type Vista = "sitio" | "plataforma";
 
