@@ -127,13 +127,18 @@ export default function TerminosPlataformaPage() {
           tuyo; ese mismo celular te sirve para recuperar tu contraseña. Si aceptas que
           te escribamos por WhatsApp, lo hacemos desde el número oficial de la Academia.
           Detrás de ese número hay un equipo de personas de la Academia: lee lo que nos
-          escribes y te responde. Las preguntas frecuentes (precios, horarios, cómo
-          entrar) puede contestarlas al momento un asistente automático, que se
-          presenta como tal y redacta su respuesta con la información que el equipo
-          escribió en sus preguntas frecuentes (si lo que redacta trae un número, un
-          enlace o un correo que no está ahí, no lo envía); si no sabe la respuesta, o
-          escribes PERSONA, avisa al equipo y te contesta una persona. Es un asistente
-          automático y puede equivocarse: lo que vale es lo que te confirme el equipo.
+          escribes y te responde. Algunas preguntas (precios, horarios, cómo entrar,
+          cómo funciona tu curso) puede contestarlas al momento un asistente
+          automático con inteligencia artificial, que se presenta como tal. Redacta
+          su respuesta con las preguntas frecuentes del equipo, una guía de cómo
+          funciona la Plataforma, los planes a la venta y, si confirmaste tu celular,
+          la situación de tu cuenta (tu plan, tu nivel y tu avance); a partir de eso
+          puede sacar conclusiones. Si lo que redacta trae un número, un enlace o un
+          correo que no está en esa información, no lo envía. Si no sabe la
+          respuesta, si necesitas que revisemos un pago o si escribes PERSONA, avisa
+          al equipo y te contesta una persona. No puede cambiar nada en tu cuenta ni
+          prometer reembolsos o descuentos. Es un asistente automático y puede
+          equivocarse: lo que vale es lo que te confirme el equipo.
           Algunos avisos (que tu clase está por empezar, que un
           pago no pasó, un recordatorio si dejas de estudiar unos días) los deja
           programados ese equipo y salen a su hora. Puedes dejar de recibir mensajes
