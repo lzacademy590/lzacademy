@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function TerminosPlataformaPage() {
   return (
-    <DocumentoLegal titulo="Términos de Uso de la Plataforma" version={VERSIONES_PLATAFORMA.terminos}>
+    <DocumentoLegal titulo="Términos de Uso de la Plataforma" version={VERSIONES_PLATAFORMA.terminos} fecha="26 de diciembre de 2026">
       <div className="space-y-4 text-[15px] leading-relaxed text-zinc-600">
         <p>
           Estos Términos de Uso (&ldquo;Términos de la Plataforma&rdquo;) regulan el acceso
@@ -175,10 +175,15 @@ export default function TerminosPlataformaPage() {
           mientras tu cuenta exista, en las condiciones de tu plan (sección 5).
         </p>
         <p>
-          4.7. <strong>Niveles y certificados.</strong> Al aprobar la evaluación de nivel,
-          pasas al siguiente y podemos emitirte un certificado. Cada certificado lleva un
-          código de verificación: cualquier persona que tenga ese código puede comprobar
-          en línea su validez y ver tu nombre, el nivel y la fecha.
+          4.7. <strong>Niveles y certificados.</strong> En los niveles que llevan
+          evaluación, al aprobarla pasas al siguiente y podemos emitirte un certificado.
+          El nivel B2 no lleva evaluación: podemos emitirte su certificado cuando
+          terminas todos los días del curso con un plan de pago. Lo que recorres sin
+          material en el plan gratis, o durante un acceso regalado, puede no contar para
+          recibirlo. Cada certificado lleva un código de verificación, también en forma
+          de código QR: cualquier persona que tenga ese código o el certificado puede
+          comprobar en línea su validez, ver tu nombre, el nivel y la fecha, y abrir el
+          certificado.
         </p>
       </Section>
 
