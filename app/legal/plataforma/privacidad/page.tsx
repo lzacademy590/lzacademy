@@ -150,8 +150,12 @@ export default function PrivacidadPlataformaPage() {
           <li>
             <strong>Anthropic (Claude):</strong> la foto de tu cuaderno, para comprobar
             que es una foto de tu trabajo; y el texto de los mensajes que nos mandas por
-            WhatsApp, para redactar la respuesta con la información de nuestras
-            preguntas frecuentes (si el asistente está encendido).
+            WhatsApp, para redactar la respuesta (si el asistente está encendido). Si
+            confirmaste tu celular, con tu mensaje enviamos también la situación de tu
+            cuenta: tu plan, su estado y sus fechas, tu nivel, hasta qué día llegaste
+            y si presentaste la evaluación. No enviamos tu nombre, tu correo, tu
+            celular ni los datos de tu tarjeta, salvo lo que tú escribas en el
+            mensaje.
           </li>
           <li>
             <strong>ElevenLabs:</strong> el texto de las lecciones, para generar su audio.
@@ -213,8 +217,8 @@ export default function PrivacidadPlataformaPage() {
           <li>
             <strong>WhatsApp:</strong> las conversaciones con el número de la Academia
             las lee y las contesta el equipo de la Academia. Un asistente automático
-            puede contestar antes las preguntas frecuentes, redactando con la
-            información que escribió el equipo.
+            puede contestar antes algunas preguntas, con la información que escribió el
+            equipo y la situación de tu cuenta (sección 3).
           </li>
           <li>
             <strong>Reportes:</strong> si reportas un mensaje, guardamos con tu reporte
@@ -303,7 +307,7 @@ export default function PrivacidadPlataformaPage() {
           contraseña. Además te escribimos solo si lo aceptaste (al comprar, en la
           Plataforma o en Configuración). Detrás del número de la Academia hay un
           equipo de personas que lee y contesta tus mensajes; algunos avisos los deja
-          programados ese equipo, y las preguntas frecuentes puede contestarlas un
+          programados ese equipo, y algunas preguntas puede contestarlas un
           asistente automático que se presenta como tal (escribe PERSONA para hablar
           con el equipo). Respondiendo BAJA, o desde Configuración, dejas de
           recibirlos.
