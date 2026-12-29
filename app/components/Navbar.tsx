@@ -88,7 +88,7 @@ export function Navbar() {
     <header className="sticky top-0 z-60 border-b border-lz-bd bg-white">
       <div className="lz-wrap">
         <div className="flex h-[72px] items-center gap-6">
-          <Link href="/" aria-label="LZ English Academy · ir al inicio" className="shrink-0">
+          <Link href="/" aria-label="LainZ 590 · ir al inicio" className="shrink-0">
             <LogoDeMarca className="h-10 max-w-[180px]" />
           </Link>
 

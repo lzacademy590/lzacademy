@@ -53,7 +53,7 @@ export default function NosotrosPage() {
               Un método que nació de una necesidad real
             </h1>
             <p className="lz-lead">
-              Somos LZ English Academy. Enseñamos inglés con el Método 590, la rutina que Loren
+              Somos LainZ 590. Enseñamos inglés con el Método 590, la rutina que Loren
               Laínez creó para sí misma, y apoyamos la educación de niños en Honduras con la
               Fundación LZ.
             </p>

@@ -144,7 +144,7 @@ export default function AdminLogin() {
                         {/* Footer: copyright */}
                         <div className="mt-7 pt-5 border-t border-gray-100 flex flex-col items-center gap-3">
                             <p className="text-[11px] text-gray-300">
-                                © {new Date().getFullYear()} LZ English Academy
+                                © {new Date().getFullYear()} LainZ 590
                             </p>
                         </div>
                     </div>

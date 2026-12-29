@@ -127,7 +127,7 @@ export const PLAN_LIST: PlanDef[] = [
     character: "/muñeca-personalizada.webp",
     adminColor: "bg-emerald-500",
     badgeClass: "bg-falu-red-100 text-falu-red-700",
-    chip: { color: "#9c181d", bg: "#fef2f2", border: "#ffc9cb" },
+    chip: { color: "#82159e", bg: "#f7f0fb", border: "#e6d9ee" },
     levelAvailability: {
       ...ALL_LEVELS_ON,
       "Intermedio alto-gramatica": false,
