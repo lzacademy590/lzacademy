@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function TerminosPlataformaPage() {
   return (
-    <DocumentoLegal titulo="Términos de Uso de la Plataforma" version={VERSIONES_PLATAFORMA.terminos} fecha="26 de diciembre de 2026">
+    <DocumentoLegal titulo="Términos de Uso de la Plataforma" version={VERSIONES_PLATAFORMA.terminos} fecha="29 de diciembre de 2026">
       <div className="space-y-4 text-[15px] leading-relaxed text-zinc-600">
         <p>
           Estos Términos de Uso (&ldquo;Términos de la Plataforma&rdquo;) regulan el acceso
@@ -188,7 +188,8 @@ export default function TerminosPlataformaPage() {
           recibirlo. Cada certificado lleva un código de verificación, también en forma
           de código QR: cualquier persona que tenga ese código o el certificado puede
           comprobar en línea su validez, ver tu nombre, el nivel y la fecha, y abrir el
-          certificado.
+          certificado. Si borras tu cuenta, tú decides si tus certificados siguen
+          mostrando tu nombre.
         </p>
       </Section>
 
@@ -347,7 +348,8 @@ export default function TerminosPlataformaPage() {
 
       <Section title="10. Inteligencia artificial">
         <p>
-          Algunas funciones usan inteligencia artificial: la transcripción y la
+          Algunas funciones usan inteligencia artificial. Tu trabajo solo se le envía si
+          nos das tu permiso, que puedes cambiar en Configuración. Son: la transcripción y la
           retroalimentación de tus grabaciones y textos, la validación de la foto de tu
           cuaderno y la voz sintética de las lecciones. Sus resultados son{" "}
           <strong>orientativos</strong> y pueden contener errores: no son una nota oficial
@@ -390,9 +392,15 @@ export default function TerminosPlataformaPage() {
           devolución.
         </p>
         <p>
-          12.2. Puedes pedirnos cerrar tu cuenta en cualquier momento escribiendo a{" "}
-          <Correo />. Cerrarla no cancela por sí sola un cobro ya realizado; la
-          renovación se cancela como se indica en la sección 6.4. Lo que ocurre con tus
+          12.2. Puedes borrar tu cuenta en cualquier momento desde{" "}
+          <strong>Configuración › Borrar mi cuenta</strong>, o pedírnoslo escribiendo a{" "}
+          <Correo />. Al borrarla <strong>cancelamos también la renovación de tu
+          plan</strong> y no se te vuelve a cobrar. Pierdes el acceso ese mismo día,
+          aunque te queden días pagados, y los cobros ya realizados se rigen por la{" "}
+          <Enlace href="/reembolsos">Política de Reembolso</Enlace>. Si solo quieres
+          dejar de pagar, cancela la renovación como se indica en la sección 6.4 y
+          conservas tu cuenta. Tienes 14 días para recuperarla; si lo haces, vuelves con
+          tu avance en el plan gratis. Lo que ocurre con tus
           datos se explica en la{" "}
           <Enlace href="/legal/plataforma/privacidad">Política de Privacidad de la
           Plataforma</Enlace>.

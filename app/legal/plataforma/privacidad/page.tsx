@@ -141,15 +141,22 @@ export default function PrivacidadPlataformaPage() {
       </Section>
 
       <Section title="3. Inteligencia artificial">
-        <p>Algunas funciones envían datos a proveedores de inteligencia artificial:</p>
+        <p>
+          <strong>Tu trabajo solo se envía a una inteligencia artificial si tú lo
+          permites.</strong> Te lo preguntamos antes de enviar nada: sin tu permiso no
+          enviamos tus textos, tus grabaciones ni la foto de tu cuaderno, y completas tus
+          sesiones igual, sin corrección automática. Puedes cambiar tu respuesta cuando
+          quieras en Configuración; lo que ya se envió antes no se puede deshacer.
+        </p>
+        <p>Estos son los proveedores y lo que recibe cada uno:</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Google (Gemini):</strong> tus grabaciones de speaking y tus textos del
-            journal, para transcribirlos y darte retroalimentación.
+            <strong>Google (Gemini):</strong> con tu permiso, tus grabaciones de speaking y
+            tus textos del journal, para transcribirlos y darte retroalimentación.
           </li>
           <li>
-            <strong>Anthropic (Claude):</strong> la foto de tu cuaderno, para comprobar
-            que es una foto de tu trabajo; y el texto de los mensajes que nos mandas por
+            <strong>Anthropic (Claude):</strong> con tu permiso, la foto de tu cuaderno,
+            para comprobar que es una foto de tu trabajo; y el texto de los mensajes que nos mandas por
             WhatsApp, para redactar la respuesta (si el asistente está encendido). Si
             confirmaste tu celular, con tu mensaje enviamos también la situación de tu
             cuenta: tu plan, su estado y sus fechas, tu nivel, hasta qué día llegaste
@@ -221,8 +228,14 @@ export default function PrivacidadPlataformaPage() {
             equipo y la situación de tu cuenta (sección 3).
           </li>
           <li>
-            <strong>Reportes:</strong> si reportas un mensaje, guardamos con tu reporte
-            una copia de ese mensaje, el motivo y tu comentario. Los ven las instructoras
+            <strong>Filtro de palabras:</strong> antes de publicar lo que escribes para
+            otras personas, también en mensajes privados, nuestro propio sistema comprueba
+            que no lleve palabras no permitidas. Es automático: nadie lo lee, no se envía a
+            ninguna otra empresa y no guardamos lo que se rechaza.
+          </li>
+          <li>
+            <strong>Reportes:</strong> si reportas un mensaje, una pregunta o respuesta bajo
+            un video, o un perfil, guardamos con tu reporte una copia de lo que decía, el motivo y tu comentario. Los ven las instructoras
             de quien reporta y de quien escribió, y el equipo de la Academia. La persona
             reportada no sabe quién la reportó.
           </li>
@@ -233,7 +246,8 @@ export default function PrivacidadPlataformaPage() {
           </li>
           <li>
             <strong>Cualquier persona con el código de un certificado</strong> puede ver
-            tu nombre, el nivel y la fecha al verificarlo.
+            tu nombre, el nivel y la fecha al verificarlo, y abrir el certificado. Si
+            borras tu cuenta, tú decides si sigue mostrando tu nombre (sección 9.4).
           </li>
         </ul>
         <p>
@@ -326,17 +340,31 @@ export default function PrivacidadPlataformaPage() {
           <strong>corregirlos</strong>, <strong>recibir una copia</strong> o{" "}
           <strong>eliminarlos</strong>, y también que borremos una grabación o foto
           concreta. Escríbenos a <Correo /> desde el correo de tu cuenta. Responderemos en
-          un plazo máximo de <strong>30 días</strong>.
+          un plazo máximo de <strong>30 días</strong>. Tu cuenta también la puedes borrar
+          tú mismo en <strong>Configuración › Borrar mi cuenta</strong>.
         </p>
         <p>
-          9.3. Al eliminar tu cuenta, desactivamos el acceso y eliminamos o
-          anonimizamos tus datos personales y tu contenido. Conservamos solo lo que la
-          ley nos obliga a guardar (por ejemplo, registros de pagos y facturación) y
-          durante el plazo que esta exija. Los certificados emitidos dejarán de poder
-          verificarse con tu nombre.
+          9.3. <strong>Si borras tu cuenta</strong>, se cierra en ese momento y tienes{" "}
+          <strong>14 días</strong> para recuperarla entrando con tu correo y tu
+          contraseña. Pasado ese plazo, eliminamos o anonimizamos tus datos personales y
+          tu contenido, y ya no se pueden recuperar. Las preguntas que escribiste bajo
+          los videos se quedan sin tu nombre, para que sigan ayudando a otros
+          estudiantes. Un reporte tuyo que aún no se haya revisado también se queda, sin tu
+          nombre ni tu comentario. Conservamos solo lo que la ley nos obliga a guardar (por ejemplo,
+          registros de pagos y facturación) y durante el plazo que esta exija.
         </p>
         <p>
-          9.4. Tu nombre, foto, nivel, zona horaria, descripción y preferencias de
+          9.4. <strong>Tus certificados al borrar la cuenta.</strong> Antes de borrarla
+          puedes descargarlos y elegir qué hacemos con ellos. Si no eliges otra cosa,{" "}
+          <strong>quitamos tu nombre</strong>: quien use su código verá que el
+          certificado es auténtico, el nivel y la fecha, pero no de quién es, y no podrá
+          abrirlo. Si eliges <strong>conservarlos</strong>, guardamos tu nombre, el
+          nivel, la fecha y el certificado solo para que se puedan seguir verificando.
+          Puedes pedirnos que los quitemos más adelante escribiendo a <Correo /> con el
+          código del certificado.
+        </p>
+        <p>
+          9.5. Tu nombre, foto, nivel, zona horaria, descripción y preferencias de
           notificación los puedes cambiar tú mismo desde tu perfil y los ajustes.
         </p>
       </Section>
