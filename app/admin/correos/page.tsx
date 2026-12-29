@@ -385,7 +385,7 @@ export default function CorreosMasivos() {
                         />
                         <p className="text-xs text-gray-400 mt-2">
                             Usa <code className="bg-gray-100 px-1 rounded">{"{nombre}"}</code> para insertar el nombre del lead.
-                            Se aplica el diseño de marca de LZ English Academy.
+                            Se aplica el diseño de marca de LainZ 590.
                         </p>
 
                         {(subject.trim() || body.trim()) && (
