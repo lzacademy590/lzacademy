@@ -682,7 +682,7 @@ export default function CorreosDelSitioPage() {
                     <div className="h-1.5 bg-yellow-orange-500" />
                     <div className="px-5 pt-5">
                         <span className="inline-block rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold tracking-wide text-gray-600">
-                            LZ English Academy · Método 590
+                            LainZ 590 · Método 590
                         </span>
                     </div>
 

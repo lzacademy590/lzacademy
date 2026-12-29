@@ -76,10 +76,10 @@ function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    name: "LZ English Academy",
+    name: "LainZ 590",
     alternateName: "Método 590",
     url: BASE_URL,
-    logo: `${BASE_URL}/lzacademy_logo1.png`,
+    logo: `${BASE_URL}/lainz590-logo.png`,
     description:
       "Academia de inglés online. El Método 590 convierte el inglés en una rutina diaria estructurada para construir fluidez real en 90 días.",
     foundingDate: "2021",
@@ -104,7 +104,7 @@ function OrganizationSchema() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Planes LZ English Academy",
+      name: "Planes LainZ 590",
       itemListElement: [
         {
           "@type": "Offer",

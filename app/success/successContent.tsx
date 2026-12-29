@@ -231,7 +231,7 @@ const SuccessContent = () => {
                 .sc-root {
                     min-height: 100vh;
                     background: #faf8f5;
-                    background-image: radial-gradient(circle at 1px 1px, rgba(156,24,29,0.055) 1px, transparent 0);
+                    background-image: radial-gradient(circle at 1px 1px, rgba(130,21,158,0.055) 1px, transparent 0);
                     background-size: 26px 26px;
                     display: flex;
                     align-items: flex-start;
@@ -246,7 +246,7 @@ const SuccessContent = () => {
                 }
                 .sc-glow-1 {
                     width: 640px; height: 640px;
-                    background: radial-gradient(circle, rgba(156,24,29,0.07) 0%, transparent 65%);
+                    background: radial-gradient(circle, rgba(130,21,158,0.07) 0%, transparent 65%);
                     top: -180px; left: -160px;
                 }
                 .sc-glow-2 {
@@ -293,7 +293,7 @@ const SuccessContent = () => {
                     top: -60px; left: 50%;
                     transform: translateX(-50%);
                     width: 300px; height: 200px;
-                    background: radial-gradient(ellipse, rgba(156,24,29,0.06) 0%, transparent 70%);
+                    background: radial-gradient(ellipse, rgba(130,21,158,0.06) 0%, transparent 70%);
                     pointer-events: none;
                 }
                 .sc-hero-error {
@@ -303,8 +303,8 @@ const SuccessContent = () => {
 
                 .sc-logo-pill {
                     display: inline-flex; align-items: center; gap: 6px;
-                    background: rgba(156,24,29,0.06);
-                    border: 1px solid rgba(156,24,29,0.15);
+                    background: rgba(130,21,158,0.06);
+                    border: 1px solid rgba(130,21,158,0.15);
                     color: #82159e;
                     padding: 5px 14px; border-radius: 100px;
                     font-size: 0.6875rem; font-weight: 700;
@@ -313,7 +313,7 @@ const SuccessContent = () => {
                 }
                 .sc-logo-dot {
                     width: 4px; height: 4px; border-radius: 50%;
-                    background: rgba(156,24,29,0.4);
+                    background: rgba(130,21,158,0.4);
                 }
 
                 /* Success ring */
@@ -415,7 +415,7 @@ const SuccessContent = () => {
                 }
                 .sc-date-icon {
                     width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-                    background: rgba(156,24,29,0.1);
+                    background: rgba(130,21,158,0.1);
                     display: flex; align-items: center; justify-content: center;
                 }
                 .sc-date-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #82159e; margin: 0 0 2px; }
@@ -475,8 +475,8 @@ const SuccessContent = () => {
                 }
                 .sc-btn-wa    { background: #25D366; color: white; box-shadow: 0 4px 14px rgba(37,211,102,0.26); }
                 .sc-btn-wa:hover { background: #20c05c; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.32); }
-                .sc-btn-primary { background: linear-gradient(135deg, #82159e 0%, #82159e 100%); color: white; box-shadow: 0 4px 14px rgba(156,24,29,0.24); }
-                .sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(156,24,29,0.3); }
+                .sc-btn-primary { background: linear-gradient(135deg, #82159e 0%, #82159e 100%); color: white; box-shadow: 0 4px 14px rgba(130,21,158,0.24); }
+                .sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(130,21,158,0.3); }
                 .sc-btn-ghost { background: transparent; color: #71717a; border: 1.5px solid #e4e4e7; }
                 .sc-btn-ghost:hover { background: #fafafa; color: #52525b; }
 
@@ -522,7 +522,7 @@ const SuccessContent = () => {
                 .sc-loading-body { padding: 52px 40px; text-align: center; }
                 .sc-spinner {
                     width: 44px; height: 44px; border-radius: 50%;
-                    border: 3px solid rgba(156,24,29,0.12);
+                    border: 3px solid rgba(130,21,158,0.12);
                     border-top-color: #82159e;
                     animation: spin 0.75s linear infinite;
                     margin: 0 auto 20px;
@@ -563,7 +563,7 @@ const SuccessContent = () => {
                         {/* ── Hero ── */}
                         <div className={`sc-hero${state === "error" ? " sc-hero-error" : ""}`}>
                             <div className="sc-logo-pill">
-                                LZ English Academy
+                                LainZ 590
                                 <span className="sc-logo-dot" />
                                 Método 590
                             </div>

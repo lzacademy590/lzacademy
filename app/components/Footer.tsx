@@ -61,7 +61,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[14px] text-lz-sobre-oscuro">
-          <span>© {new Date().getFullYear()} LZ English Academy · Método 590</span>
+          <span>© {new Date().getFullYear()} LainZ 590 · Método 590</span>
           <Link href="/nosotros#fundacion" className="text-lz-sobre-oscuro underline-offset-2 hover:underline">
             Conoce la Fundación LZ
           </Link>

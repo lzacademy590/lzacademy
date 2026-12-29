@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "LZ English Academy — Método 590";
+export const alt = "LainZ 590 — Método 590";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function OGImage() {
                     position: "relative",
                 }}
             >
-                {/* Fondo rojo sutil arriba */}
+                {/* Franja de la marca arriba */}
                 <div
                     style={{
                         position: "absolute",
@@ -29,7 +29,7 @@ export default function OGImage() {
                         left: 0,
                         right: 0,
                         height: "6px",
-                        background: "#9c181d",
+                        background: "#82159e",
                     }}
                 />
 
@@ -42,7 +42,7 @@ export default function OGImage() {
                         width: "400px",
                         height: "400px",
                         borderRadius: "50%",
-                        background: "rgba(156,24,29,0.06)",
+                        background: "rgba(236,28,182,0.08)",
                     }}
                 />
 
@@ -86,7 +86,7 @@ export default function OGImage() {
                 >
                     <span>Aprende inglés</span>
                     <br />
-                    <span style={{ color: "#9c181d" }}>en 90 días.</span>
+                    <span style={{ color: "#82159e" }}>en 90 días.</span>
                 </div>
 
                 {/* Subheadline */}
@@ -120,7 +120,7 @@ export default function OGImage() {
                     >
                         <div
                             style={{
-                                background: "#9c181d",
+                                background: "#82159e",
                                 borderRadius: "10px",
                                 padding: "8px 16px",
                                 color: "#ffffff",
@@ -128,7 +128,7 @@ export default function OGImage() {
                                 fontWeight: 700,
                             }}
                         >
-                            LZ English Academy
+                            LainZ 590
                         </div>
                     </div>
 
