@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { GuiaGratis as Guia } from "@/app/hooks/useGuiaGratis";
 import { leerRespuesta, MENSAJE_SATURADO } from "@/app/lib/respuesta-del-backend";
 import { medirGuiaGratis } from "@/app/lib/analitica";
+import { nombreCortoDelLibro, type ProductoDigital } from "@/app/hooks/useProductosDigitales";
+import { BotonComprarProducto } from "./ProductoDigital";
 
 /*
   «Empieza hoy con la guía rápida 590» (2026-12-23, fase 2 del rediseño).
@@ -13,6 +15,7 @@ import { medirGuiaGratis } from "@/app/lib/analitica";
   correo que deja la persona sea real.
   ⚠️ Los textos los escribe el admin (Admin › Guía gratis) y vienen ya
   validados; el nivel solo puede ser uno de los que manda el servidor.
+  Con un libro a la venta, al pedir la guía se ofrece comprarlo (2026-12-29).
 */
 
 const CAMPO =
@@ -20,7 +23,7 @@ const CAMPO =
 
 type Estado = { tipo: "listo" } | { tipo: "enviando" } | { tipo: "enviada"; correo: string } | { tipo: "error"; mensaje: string };
 
-export default function GuiaGratis({ guia }: { guia: Guia }) {
+export default function GuiaGratis({ guia, libro = null }: { guia: Guia; libro?: ProductoDigital | null }) {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [nivel, setNivel] = useState("");
@@ -79,6 +82,15 @@ export default function GuiaGratis({ guia }: { guia: Guia }) {
                 Te enviamos la guía a <b className="text-lz-ink">{estado.correo}</b>. Si en unos minutos no la ves, busca en la
                 carpeta de spam o promociones.
               </p>
+              {libro && (
+                <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-lz-lila p-5">
+                  <p className="text-[16px] text-lz-ink2">
+                    ¿Quieres ir más allá de la guía? Llévate{" "}
+                    <b className="text-lz-ink">{nombreCortoDelLibro(libro) === "Handbook" ? "el Handbook" : libro.titulo}</b>.
+                  </p>
+                  <BotonComprarProducto producto={libro} />
+                </div>
+              )}
               <a href="#planes" className="lz-btn lz-btn-3 self-start">Mientras tanto, mira los planes →</a>
             </div>
           ) : (
