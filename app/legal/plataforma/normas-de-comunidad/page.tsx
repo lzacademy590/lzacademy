@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 /*
   ⚠️ Desde el 2026-10-08 hay botón "Reportar" en los mensajes de GRUPO y en los
   PRIVADOS entre alumnos (`message-reports/`), y la instructora LEE los grupos de
-  sus estudiantes (`GET /groups/moderation`). Las preguntas bajo los videos
-  (`forum/`) siguen sin botón: por eso allí el reporte sigue yendo por correo.
-  Si se construye ese botón, la sección 4 lo nombra y sube la versión.
+  sus estudiantes (`GET /groups/moderation`). Desde el 2026-12-29 lo hay también
+  en las preguntas y respuestas bajo los videos (`forum/`) y en el perfil de un
+  compañero, y un filtro de palabras (`moderacion/`, sección 3).
 */
 
 export default function NormasDeComunidadPage() {
@@ -94,21 +94,28 @@ export default function NormasDeComunidadPage() {
             Una foto de perfil o una descripción que incumpla cualquiera de estos puntos.
           </li>
         </ul>
+        <p>
+          <strong>Filtro automático.</strong> Lo que escribes en preguntas, respuestas,
+          mensajes, nombres de grupo y en tu perfil pasa por una lista de palabras
+          (insultos, contenido sexual, odio y amenazas). Si lleva una, no se publica y te
+          pedimos que la cambies. El filtro no lo detecta todo: si ves algo que no debería
+          estar, repórtalo.
+        </p>
       </Section>
 
       <Section title="4. Cómo reportar">
         <p>
-          4.1. <strong>En los mensajes</strong> (privados o de un grupo), usa el botón{" "}
-          <strong>Reportar</strong> que aparece junto a cada mensaje de otra persona:
+          4.1. <strong>En los mensajes</strong> (privados o de un grupo)<strong>, en las preguntas y respuestas bajo los videos y en el perfil de un
+          compañero</strong>, usa el botón <strong>Reportar</strong>:
           elige el motivo y, si quieres, añade un comentario. Le llega a la instructora
-          de quien reporta y de quien escribió, que lo revisa; si el mensaje es de
+          de quien reporta y de quien escribió, que lo revisa; si lo escribió
           alguien del equipo de la Academia, o no hay instructora a quien avisar, lo
           revisa el equipo de la Academia. La persona reportada no sabe quién la
           reportó.
         </p>
         <p>
-          4.2. <strong>En el resto de la Plataforma</strong> (por ejemplo, las preguntas
-          bajo los videos o una foto de perfil), escríbenos a <Correo /> indicando dónde
+          4.2. <strong>En el resto de la Plataforma</strong> (por ejemplo, el perfil
+          de una instructora), escríbenos a <Correo /> indicando dónde
           está (el día, la lección o el nombre de la persona) y, si puedes, una captura.
         </p>
         <p>Revisamos cada reporte.</p>
