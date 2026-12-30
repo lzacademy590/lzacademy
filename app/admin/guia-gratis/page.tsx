@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabaseClient";
 import { ErrorState } from "../_utils/ErrorState";
+import Historial from "./Historial";
 import { Pagina, EncabezadoDePagina, Tarjeta, Cargando, Boton, Aviso, useToast } from "../_ui";
 
 /*
@@ -16,8 +17,9 @@ import { Pagina, EncabezadoDePagina, Tarjeta, Cargando, Boton, Aviso, useToast }
 
   ⚠️ Mostrarla exige un PDF subido: el servidor lo rechaza (409) y aquí el
   interruptor no se deja encender sin él.
-  ⚠️ Cambiar el PDF no rompe los correos ya enviados: el anterior sigue
-  publicado en su enlace.
+  ⚠️ Cambiar el PDF no rompe los correos ya enviados: los que llevan el enlace
+  que se cuenta (desde el 2026-12-29) bajan la versión nueva, y los de antes, la
+  suya, que sigue publicada.
 */
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -205,7 +207,7 @@ export default function GuiaGratisPage() {
             <p className="text-sm text-gray-500">Todavía no hay ningún PDF.</p>
           )}
           <p className="mt-1 text-xs text-gray-500">
-            Al cambiarlo, quien ya recibió la guía sigue pudiendo descargar la versión anterior desde su correo.
+            Al cambiarlo, los correos que ya enviaste siguen funcionando.
           </p>
           {errorPdf && (
             <p className="mt-2 text-sm font-medium text-red-700" role="alert">
@@ -280,6 +282,9 @@ export default function GuiaGratisPage() {
             </fieldset>
           </div>
         </Tarjeta>
+
+        <h2 className="mt-4 text-lg font-bold text-gray-900">Historial de descargas</h2>
+        <Historial />
 
         <Aviso tono="azul">
           El correo que recibe cada persona se edita en{" "}

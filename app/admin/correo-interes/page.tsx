@@ -116,6 +116,7 @@ const NOMBRE_DE_VARIABLE: Record<string, string> = {
     fecha: "La fecha",
     nivel: "Su nivel",
     dias: "Los días de su clase",
+    libro: "El título del libro",
 };
 
 /*

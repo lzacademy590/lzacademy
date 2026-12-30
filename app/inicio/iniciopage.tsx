@@ -373,6 +373,12 @@ export default function InicioPage() {
               >
                 Ver planes
               </a>
+              {/* Lleva a su sección, donde están el pago aquí y/o Amazon. */}
+              {destacado && (
+                <a href="#handbook" onClick={() => medirCtaInicio("hero_comprar_libro")} className="lz-btn lz-btn-lg lz-btn-2">
+                  Comprar {nombreLibro === "Handbook" ? "el Handbook" : "el libro"}
+                </a>
+              )}
             </div>
             <p className="text-[14px] text-lz-ink3">
               Planes desde <b className="tabular-nums text-lz-ink2">{desde} USD</b> cada 28 días ·{" "}
@@ -431,7 +437,7 @@ export default function InicioPage() {
       {/* ── La guía rápida gratis (solo si el admin la activó) ── */}
       {guia && (
         <div data-paso="Guía gratis">
-          <GuiaGratis guia={guia} />
+          <GuiaGratis guia={guia} libro={destacado} />
         </div>
       )}
 
